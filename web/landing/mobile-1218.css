@@ -1,0 +1,31 @@
+/* GPT-013A: only Swedish light portrait mobile home; existing page is fallback. */
+/* 2026-12-18: each screen is drawn whole inside the viewport (contain), never stretched,
+   cropped or overscanned. All five screens are the delivered 853x1447 scenes. The torn
+   edges, side margins and shadows are the artwork's own; the paper tint fills whatever
+   the scene does not cover. */
+#rn-m1218{display:none}
+html.rn-m1218-on,html.rn-m1218-on body{height:100%;height:100dvh;overflow:hidden!important;scroll-snap-type:none!important;background:var(--rn-m-paper-tint,#ecdecb)!important}
+html.rn-m1218-on body>.rn-s01-page{display:none!important}
+html.rn-m1218-on #rn-m1218{display:block;position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;scroll-snap-type:y mandatory;scrollbar-width:none;touch-action:pinch-zoom;background:var(--rn-m-paper-tint,#ecdecb);color:#171916;z-index:10}
+#rn-m1218::-webkit-scrollbar{display:none}
+#rn-m1218 .rn-m-screen{position:relative;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;isolation:isolate;display:grid;place-items:center}
+/* Width and height are the scene size of that screen; JS sets both plus --rn-m-fit. */
+#rn-m1218 .rn-m-art{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--rn-m-fit,1));transform-origin:center center;overflow:hidden}
+#rn-m1218 .rn-m-image,#rn-m1218 .rn-m-visual,#rn-m1218 .rn-m-controls{position:absolute;inset:0;pointer-events:none}
+#rn-m1218 .rn-m-image{object-fit:fill;display:block;max-width:none;width:100%;height:100%}
+#rn-m1218 .rn-m-visual *{box-sizing:border-box;pointer-events:none}
+#rn-m1218 .rn-m-controls{z-index:3}
+#rn-m1218 .rn-m-control{position:absolute;display:block;pointer-events:auto;background:transparent;border:0;margin:0;padding:0;appearance:none;color:transparent;overflow:hidden;cursor:pointer;touch-action:pinch-zoom;border-radius:12px}
+#rn-m1218 .rn-m-control:focus-visible{outline:5px solid #227e34;outline-offset:3px}
+#rn-m1218 .rn-m-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#rn-m1218 .rn-m-menu{position:absolute;inset:0;z-index:9;pointer-events:auto}
+#rn-m1218 .rn-m-menu[hidden]{display:none}
+/* Position and size come from the coordinate map in JS; only the look and the roll-down stay here. */
+#rn-m1218 .rn-m-menu-art{position:absolute;background:url('/landing/assets/mobile-1218/s01-menykort.webp') center/100% 100% no-repeat;animation:rn-m-menu-in 280ms cubic-bezier(0,0,.2,1) both}
+@keyframes rn-m-menu-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){#rn-m1218 .rn-m-menu-art{animation:none}}
+
+html.rn-m1218-on #rn-m1218,#rn-m1218 .rn-m-screen,#rn-m1218 .rn-m-art{padding:0!important;margin:0!important;max-width:none!important;box-sizing:border-box}
+
+/* Soft paper transition at the top of each of the five mobile panels. */
+#rn-m1218 .rn-m-screen::after{content:'';position:absolute;top:0;left:0;right:0;height:12px;z-index:8;pointer-events:none;background:linear-gradient(to bottom,var(--rn-m-paper-tint,#ecdecb) 0%,rgba(236,222,203,.65) 28%,rgba(236,222,203,0) 100%);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);-webkit-mask-image:linear-gradient(to bottom,#000,transparent);mask-image:linear-gradient(to bottom,#000,transparent)}

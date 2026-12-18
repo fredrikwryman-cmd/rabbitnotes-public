@@ -1,0 +1,37 @@
+/* Rabbit/Notes - mobilskärmarna M07-M11 och M13 (Claude Design, leverans 2026-12-18).
+   Skinnet ligger ovanpå den riktiga biljetten. Ingen logik här: bara yta, mått och marginaler.
+   Pappersmarginalen (#E9E4D8) och skuggorna kommer från prototypens egen css/prototyp.css. */
+/* @font-face för Source Sans 3 läggs till från mobile-1812.ts, så att adressen till
+   /landing/assets/ står kvar som den är och inte packas om av byggverktyget. */
+
+#rn-m1812{display:none}
+html.rn-m1812-on,html.rn-m1812-on body{height:100%;height:100dvh;margin:0;overflow:hidden!important;background:#E9E4D8!important}
+html.rn-m1812-on body>header.top,html.rn-m1812-on body>main#app,html.rn-m1812-on body>.rn-gutter,html.rn-m1812-on body>.rn-pageno{display:none!important}
+html.rn-m1812-on #rn-m1812{display:block;position:fixed;inset:0;background:#E9E4D8;color:#171916;z-index:20;overflow:hidden;-webkit-text-size-adjust:100%}
+
+/* en komplett designskärm per viewport, exakt som prototypen: höjd/bredd 1,6953 */
+#rn-m1812 .rn-m-skarm{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+#rn-m1812 .rn-m-skarm.is-on{display:flex}
+#rn-m1812 .rn-m-ram{position:relative;width:min(100vw,calc(100dvh / 1.6953125));aspect-ratio:1 / 1.6953125;overflow:hidden}
+#rn-m1812 .rn-m-scen{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#rn-m1812 .rn-m-bas{position:absolute;left:0;top:0;pointer-events:none;display:block;max-width:none}
+#rn-m1812 .rn-m-scen *{box-sizing:border-box}
+#rn-m1812 .rn-m-yta{position:absolute;display:block;padding:0;margin:0;border:0;background:transparent;color:transparent;overflow:hidden;appearance:none;font:inherit;cursor:pointer;touch-action:manipulation;border-radius:12px}
+#rn-m1812 .rn-m-yta:focus-visible{outline:5px solid #227e34;outline-offset:3px}
+#rn-m1812 .rn-m-yta[disabled]{cursor:default}
+#rn-m1812 .rn-m-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* de riktiga fälten från biljetten flyttas hit och styles av prototypens egna mått */
+#rn-m1812 .rn-m-falt{-webkit-user-select:text;user-select:text}
+#rn-m1812 textarea.rn-m-falt::placeholder,#rn-m1812 input.rn-m-falt::placeholder{color:transparent}
+.rn-m1812-mask{-webkit-text-security:disc;text-security:disc}
+
+/* meddelanderaden: visas bara när den riktiga sidan har något att säga */
+#rn-m1812 .rn-m-notis{position:absolute;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 10px;background:rgba(233,228,216,.94);border-radius:12px;color:#8A1C13;font:400 27px/1.25 'DejaVu Sans Mono',Menlo,monospace}
+
+/* menykortet: samma kort och samma rader som på startsidans mobilvy */
+#rn-m1812 .rn-m-meny{position:absolute;inset:0;z-index:9}
+#rn-m1812 .rn-m-meny[hidden]{display:none}
+#rn-m1812 .rn-m-meny-kort{position:absolute;background-position:center;background-size:100% 100%;background-repeat:no-repeat;animation:rn-m1812-meny 280ms cubic-bezier(0,0,.2,1) both}
+@keyframes rn-m1812-meny{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){#rn-m1812 .rn-m-meny-kort{animation:none}}

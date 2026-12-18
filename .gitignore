@@ -1,0 +1,11 @@
+node_modules/
+web/dist/
+.env
+.env.*
+*.pem
+*.key
+*.log
+
+# Prototypkällan till mobilskärmarna (30 MB PNG/TTF). Det som körs är den
+# konverterade WebP-uppsättningen i web/landing/assets/mobile-1812/.
+web/src/mobile-1812/

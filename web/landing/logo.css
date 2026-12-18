@@ -1,0 +1,120 @@
+/* Rabbit/Notes – animerat ordmärke "Snittet" i headern.
+   Värden enligt Fredriks inställning (152 px): isärglidning 23 px, snitt 60 px, cykel 3,9 s.
+   Omräknat till em så att rörelsen skalar med headerns textstorlek. */
+
+@font-face {
+  font-family: 'RNBricolage';
+  src: url('/landing/assets/fonts/BricolageGrotesque-800.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2F, U+4E, U+52, U+61-62, U+65, U+69, U+6F, U+73-74;
+}
+
+/* Typsnitt och spärrning. Storleken styrs av befintliga regler och ändras inte. */
+html body :is(.header, .top) .brand .brand-name.rn-logo {
+  font-family: 'RNBricolage', 'OpenSans', sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -.04em !important;
+  display: inline-flex !important;
+  align-items: baseline;
+  white-space: nowrap;
+}
+html body :is(.header, .top) .brand .brand-name.rn-logo .rn-logo__l,
+html body :is(.header, .top) .brand .brand-name.rn-logo .rn-logo__s,
+html body :is(.header, .top) .brand .brand-name.rn-logo .rn-logo__r {
+  display: inline-block;
+  font: inherit;
+  letter-spacing: inherit;
+}
+html body :is(.header, .top) .brand .brand-name.rn-logo .rn-logo__s {
+  color: #32E642 !important;
+}
+
+/* Animationen körs bara när html.rn-logo-play finns. */
+html:not(.rn-logo-wait):not(.rn-hero-busy) body :is(.header, .top) .brand .brand-name.rn-logo .rn-logo__l {
+  animation: rn-logo-l 3.9s cubic-bezier(.2, .8, .2, 1.15) infinite;
+}
+html:not(.rn-logo-wait):not(.rn-hero-busy) body :is(.header, .top) .brand .brand-name.rn-logo .rn-logo__s {
+  animation: rn-logo-s 3.9s cubic-bezier(.5, 0, .2, 1) infinite;
+}
+html:not(.rn-logo-wait):not(.rn-hero-busy) body :is(.header, .top) .brand .brand-name.rn-logo .rn-logo__r {
+  animation: rn-logo-r 3.9s cubic-bezier(.2, .8, .2, 1.15) infinite;
+}
+
+/* 23/152 em = .1513em, 60/152 em = .3947em */
+@keyframes rn-logo-s {
+  0%, 38% { transform: translateY(0); }
+  46% { transform: translateY(.3947em); }
+  52%, 100% { transform: translateY(0); }
+}
+@keyframes rn-logo-l {
+  0%, 44% { transform: translateX(0); }
+  52%, 80% { transform: translateX(-.1513em); }
+  90%, 100% { transform: translateX(0); }
+}
+@keyframes rn-logo-r {
+  0%, 44% { transform: translateX(0); }
+  52%, 80% { transform: translateX(.1513em); }
+  90%, 100% { transform: translateX(0); }
+}
+
+/* Reducerad rörelse: helt stilla i normalläget. */
+@media (prefers-reduced-motion: reduce) {
+  html body :is(.header, .top) .brand .brand-name.rn-logo .rn-logo__l,
+  html body :is(.header, .top) .brand .brand-name.rn-logo .rn-logo__s,
+  html body :is(.header, .top) .brand .brand-name.rn-logo .rn-logo__r {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Integration (Claude): storleken låg tidigare på <strong>, som inte finns kvar.
+   Samma mått som förut: 22 px, och 30 px från 701 px bredd. */
+html body :is(.header, .top) .brand .brand-name.rn-logo { font-size: 22px !important; line-height: 1.2 !important; }
+@media (min-width: 701px) {
+  html body :is(.header, .top) .brand .brand-name.rn-logo { font-size: 30px !important; }
+}
+/* Animationen pausas medan splashen visas (splash.js sätter html.rn-logo-wait). */
+
+/* RN-DISPLAY: rubriker, knappar och stegnummer i samma typsnitt som ordmärket (Bricolage Grotesque 800). Ligger här eftersom logo.css laddas på alla sidor. */
+@font-face{font-family:RNDisplay;src:url('/landing/assets/fonts/BricolageGrotesque-800-latin.woff2') format('woff2');font-style:normal;font-weight:800;font-display:swap}
+html body :is(h1,h2,h3,summary,.primary,.header-create,.rn-menu-toggle,.security-cta,.rn-ht-button,.rn-steps li>span){font-family:RNDisplay,OpenSans,Arial,sans-serif!important;font-weight:800!important}
+
+/* RN-HERO-05: Snittet-loopen väntar också på att startsidans avkryptering (html.rn-hero-busy) är klar. */
+/* RN-NY: grön knapp "Ny" bredvid Meny, bara i mobil. Delar klass med Meny för samma höjd, kontur, hörn, skugga, typsnitt och tryckläge. */
+.rn-new{display:none!important}
+body .rn-nav-ready .rn-menu-toggle.rn-new{display:none!important}
+@media(max-width:700px){
+  header.rn-nav-ready:has(.rn-new){grid-template-columns:minmax(0,1fr) auto auto!important;column-gap:10px!important}
+  body .rn-nav-ready .rn-menu-toggle.rn-new{display:inline-flex!important;grid-column:2!important;grid-row:1!important;justify-self:end;margin-right:0!important;background:#32E642!important;color:#171916!important;text-decoration:none!important;justify-content:center;align-items:center;max-width:none!important}
+  body .rn-nav-ready .rn-menu-toggle:not(.rn-new){grid-column:3!important;grid-row:1!important}
+}
+
+/* RN-HEADER-ARV (Claude Design 19:26): /create och /n får exakt samma desktopheader som startsidan (1b).
+   Samma mått vid 1440 px och samma skalning mellan 1024 och 1920 px. Headern ligger i sidans övre vänstra hörn,
+   så elementen placeras med sidans koordinater. Biljetten ligger lika långt under headern som tidigare (32 px). */
+@media (min-width:1024px){
+  html body{--u:calc(min(100vw, 1920px) / 1440)}
+  html body header.top.rn-nav-ready{position:relative!important;display:block!important;margin:0!important;padding:0!important;width:auto!important;height:calc(var(--u) * 206)!important}
+  html body header.top.rn-nav-ready .brand{position:static!important;margin:0!important}
+  html body header.top.rn-nav-ready .brand .mark.rn-mark-logo{position:absolute!important;left:calc(var(--u) * 80)!important;top:calc(var(--u) * 71)!important;width:calc(var(--u) * 81)!important;height:calc(var(--u) * 135)!important;margin:0!important}
+  html body header.top.rn-nav-ready .brand .mark.rn-mark-logo img{width:100%!important;height:100%!important}
+  html body header.top.rn-nav-ready .brand .brand-name.rn-logo{position:absolute!important;left:calc(var(--u) * 190)!important;top:calc(var(--u) * 115)!important;margin:0!important;font-size:calc(var(--u) * 69)!important;line-height:calc(var(--u) * 83)!important;height:calc(var(--u) * 83)!important;white-space:nowrap}
+  html body header.top.rn-nav-ready .header-create,
+  html body header.top.rn-nav-ready .rn-menu-toggle:not(.rn-new){position:absolute!important;top:calc(var(--u) * 121)!important;height:calc(var(--u) * 82)!important;min-height:0!important;margin:0!important;box-sizing:border-box!important;font-size:calc(var(--u) * 28.5)!important;border-width:calc(var(--u) * 3.56)!important;border-radius:calc(var(--u) * 16)!important;box-shadow:calc(var(--u) * 7.1) calc(var(--u) * 7.1) 0 #171916!important;display:inline-flex!important;align-items:center!important}
+  html body header.top.rn-nav-ready .header-create{left:calc(var(--u) * 731)!important;width:calc(var(--u) * 394)!important;padding:0 calc(var(--u) * 35.6)!important;justify-content:space-between!important}
+  html body header.top.rn-nav-ready .header-create svg{width:1.1em!important;height:1.1em!important}
+  html body header.top.rn-nav-ready .rn-menu-toggle:not(.rn-new){left:calc(var(--u) * 1147)!important;width:calc(var(--u) * 188)!important;padding:0 calc(var(--u) * 32)!important;justify-content:center!important;max-width:none!important}
+  html body header.top.rn-nav-ready .header-nav.rn-open{top:calc(var(--u) * 215)!important;right:calc(100% - var(--u) * 1335)!important}
+  html body header.top.rn-nav-ready + main#app{margin-top:32px!important}
+}
+
+/* RN-TRIM-OVERKANT (Claude Design, låst av Fredrik 2026-12-12): på /create och /n i datorvyn flyttas headern och allt under den
+   upp 4vw, så att biljetten syns helt. Ingen transform. Ersätter biljettlyftet. */
+@media (min-width:1024px){html body.rn-trim header.top.rn-nav-ready{margin-top:-4vw!important}}
+
+/* RN-ARK-APP (Claude Design, godkänt av Fredrik 2026-12-12): startsidans ark (sheet.css) även på /create och /n, bara ljust läge
+   och bara i datorvyn. Klassen rn-sheet sätts av theme.ts. Den tomma ytan ovanför perforeringen tas bort, så att headern står kvar. */
+body.rn-trim:not(.rn-sheet)>:is(.rn-gutter,.rn-pageno){display:none}
+html body.rn-sheet.rn-trim{--rn-band:0px;padding-top:0!important}

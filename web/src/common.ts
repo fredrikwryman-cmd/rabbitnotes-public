@@ -1,0 +1,3 @@
+export function element<T extends HTMLElement>(id:string):T {const node=document.getElementById(id);if(!node)throw Error('missing element');return node as T;}
+export function send(path:string,body:unknown,signal?:AbortSignal):Promise<Response>{return fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error',signal});}
+export function onLeave(clear:()=>void):void {addEventListener('pagehide',clear);addEventListener('pageshow',e=>{if(e.persisted)clear()});addEventListener('popstate',clear);addEventListener('hashchange',()=>{clear();history.replaceState(null,'',location.pathname)});}

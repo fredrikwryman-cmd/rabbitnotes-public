@@ -1,0 +1,256 @@
+/* Rabbit/Notes · /create mobil, låst skärm (steg 1–3 i ett)
+   Claude Design, låst av Fredrik 2026-12-12.
+   Gäller BARA när create-mobile.ts har satt html.rn-cmx
+   (max-width:700px, stående, synlig höjd >= 520 pt). Datorvyn påverkas inte.
+   Hög specificitet + !important för att gå före ticket.css. */
+
+/* ---------- Låst skärm ---------- */
+html.rn-cmx,html.rn-cmx body{height:var(--cmx-vh,100svh)!important;overflow:hidden!important;overscroll-behavior:none!important}
+html.rn-cmx body #app{margin-bottom:0!important}
+
+/* ---------- Biljetten: arbetsyta + stubbe i en kolumn ---------- */
+html.rn-cmx body .ticket[data-ticket-state]{display:flex!important;flex-direction:column!important;gap:0!important;margin-bottom:0!important}
+html.rn-cmx body .ticket[data-ticket-state]>.work{display:flex!important;flex-direction:column!important;position:relative!important;height:var(--cmx-work-h,auto)!important;min-height:0!important;padding:16px 16px 18px!important;box-sizing:border-box!important;flex:none!important}
+html.rn-cmx body .ticket[data-ticket-state]>.stub{height:var(--cmx-stub-h,205px)!important;min-height:0!important;flex:none!important;box-sizing:border-box!important;padding:16px 18px 12px!important;position:relative!important}
+
+/* Etikett + stämpel högst upp */
+html.rn-cmx body .ticket[data-ticket-state]>.work>.eyebrow{margin:0!important;min-height:22px}
+html.rn-cmx body .ticket[data-ticket-state]>.work>.stamp{position:absolute!important;top:10px!important;right:16px!important;left:auto!important;margin:0!important;transform:rotate(-4deg)!important;font-size:11px!important;padding:3px 9px!important;white-space:nowrap!important;z-index:1}
+
+/* Editor och sammanfattning fyller arbetsytan, knappen sitter i botten */
+html.rn-cmx body .ticket[data-ticket-state] #editor-area:not([hidden]),
+html.rn-cmx body .ticket[data-ticket-state] #created-summary:not([hidden]){display:flex!important;flex-direction:column!important;flex:1 1 auto!important;min-height:0!important}
+html.rn-cmx body .ticket[data-ticket-state] #create,
+html.rn-cmx body .ticket[data-ticket-state] #new-note{margin-top:auto!important;margin-bottom:0!important;height:56px!important;min-height:56px!important;width:100%!important;white-space:nowrap!important;font-size:16px!important;letter-spacing:-.03em!important;display:flex!important;align-items:center!important;justify-content:space-between!important;padding:0 16px!important}
+/* Integration: ticket.css behåller det dolda #editor-area som osynligt block i datorn. I mobilen ska det bort helt. */
+html.rn-cmx body .ticket[data-ticket-state] #editor-area[hidden]{display:none!important}
+html.rn-cmx body .ticket[data-ticket-state] #status,
+html.rn-cmx body .ticket[data-ticket-state] #field-error,
+html.rn-cmx body .ticket[data-ticket-state] #pw-help,
+html.rn-cmx body .ticket[data-ticket-state] #pw-label{display:none!important}
+
+/* ---------- Textfältet ---------- */
+html.rn-cmx body .ticket[data-ticket-state] .editor{margin:14px 0 0!important;position:relative!important;flex:none!important}
+html.rn-cmx body .ticket[data-ticket-state] .editor textarea{height:var(--cmx-text-h,190px)!important;min-height:0!important;max-height:none!important;resize:none!important;box-sizing:border-box!important;padding:8px 12px 26px!important;transition:height 380ms cubic-bezier(.2,.8,.2,1)!important}
+html.rn-cmx body .ticket[data-ticket-state] .editor #count{position:absolute!important;right:10px!important;bottom:5px!important;font-size:12px!important}
+
+/* ---------- Giltig och Lösenord ---------- */
+html.rn-cmx body .ticket[data-ticket-state] .control-row{padding:10px 0 0!important;margin:12px 0 0!important;border-top:2px dashed rgba(23,25,22,.25)!important;transition:opacity 250ms,transform 380ms cubic-bezier(.2,.8,.2,1)}
+html.rn-cmx body .ticket[data-ticket-state] .control-row:has(.validity){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+html.rn-cmx body .ticket[data-ticket-state] .choice span{min-height:44px!important}
+
+/* Lösenord: en enda kryssruta med etiketten LÖSENORD */
+html.rn-cmx body .ticket[data-ticket-state] .control-row:has(#protected){display:flex!important;align-items:center!important;min-height:32px}
+html.rn-cmx body .ticket[data-ticket-state] .control-row:has(#protected)>span{display:none!important}
+html.rn-cmx body .ticket[data-ticket-state] .control-row:has(#protected)>label{position:relative!important;display:flex!important;align-items:center!important;gap:12px!important;min-height:32px!important;font-size:0!important;color:transparent!important;cursor:pointer}
+html.rn-cmx body .ticket[data-ticket-state] .control-row:has(#protected)>label::after{content:attr(data-cmx-label);font:12px/1 DejaVuMono,"DejaVu Sans Mono",monospace;letter-spacing:.06em;color:var(--rn-ink,#171916)}
+html.rn-cmx body .ticket[data-ticket-state] #protected{appearance:none!important;-webkit-appearance:none!important;width:24px!important;height:24px!important;margin:0!important;flex:none!important;border:2px solid #171916!important;border-radius:6px!important;background:#FFFEFA!important;box-shadow:2px 2px 0 #171916!important;cursor:pointer}
+html.rn-cmx body .ticket[data-ticket-state] #protected:checked{background:#32E642!important}
+html.rn-cmx body .ticket[data-ticket-state] .control-row:has(#protected:checked)>label::before{content:"✓";position:absolute;left:0;top:50%;width:24px;height:24px;margin-top:-12px;display:flex;align-items:center;justify-content:center;font:700 15px/1 'Open Sans',sans-serif;color:#171916;pointer-events:none}
+
+/* Lösenordsfält + Visa/Dölj */
+html.rn-cmx body .ticket[data-ticket-state] #pw:not([hidden]){display:block!important;width:100%!important;height:44px!important;margin:8px 0 0!important;padding:0 78px 0 12px!important;box-sizing:border-box!important;font:16px DejaVuMono,"DejaVu Sans Mono",monospace!important}
+html.rn-cmx body .ticket[data-ticket-state] .cmx-peek{display:none}
+html.rn-cmx body .ticket[data-ticket-state] #pw:not([hidden])+.cmx-peek{display:block!important;width:auto!important;min-height:32px!important;height:32px!important;margin:-38px 6px 6px auto!important;padding:0 10px!important;font-size:13px!important;position:relative;z-index:1;background:#FFFEFA!important;box-shadow:2px 2px 0 #171916!important;border:2px solid #171916!important;border-radius:6px!important;color:#171916!important}
+html.rn-cmx body .ticket[data-ticket-state] .cmx-peek[aria-pressed="true"]{background:#32E642!important}
+
+/* ---------- Skrivläge (tangentbordet uppe) ---------- */
+html.rn-cmx.rn-cmx-write body .ticket[data-ticket-state] .editor textarea{height:var(--cmx-write-h,240px)!important}
+html.rn-cmx.rn-cmx-write body .ticket[data-ticket-state] .control-row,
+html.rn-cmx.rn-cmx-write body .ticket[data-ticket-state] .control-row:has(.validity),
+html.rn-cmx.rn-cmx-write body .ticket[data-ticket-state] .control-row:has(#protected),
+html.rn-cmx.rn-cmx-write body .ticket[data-ticket-state] #pw:not([hidden]),
+html.rn-cmx.rn-cmx-write body .ticket[data-ticket-state] #pw:not([hidden])+.cmx-peek,
+html.rn-cmx.rn-cmx-write body .ticket[data-ticket-state] #pw,
+html.rn-cmx.rn-cmx-write body .ticket[data-ticket-state] .cmx-peek{display:none!important}
+html.rn-cmx.rn-cmx-write body .ticket[data-ticket-state]>.work{height:auto!important}
+html.rn-cmx.rn-cmx-write body .ticket[data-ticket-state] #create{margin-top:12px!important}
+html.rn-cmx.rn-cmx-write body .ticket[data-ticket-state]>.stub{opacity:0!important;pointer-events:none!important}
+
+/* ---------- Efter rivning: biljetten ---------- */
+html.rn-cmx body .ticket[data-ticket-state] #created-summary .rule,
+html.rn-cmx body .ticket[data-ticket-state] #valid-summary,
+html.rn-cmx body .ticket[data-ticket-state] #rn-tear-toggle,
+html.rn-cmx body .ticket[data-ticket-state] #rn-tear-disclosure,
+html.rn-cmx body .ticket[data-ticket-state] .rn-tear-print,
+html.rn-cmx body .ticket[data-ticket-state] .rn-cipher-layer,
+html.rn-cmx body .ticket[data-ticket-state] .rn-sticker{display:none!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary{padding:0!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary .rn-sealed-status{display:flex!important;align-items:center!important;gap:10px!important;margin:10px 0 0!important;font-weight:700!important;font-size:13px!important;letter-spacing:.03em!important}
+html.rn-cmx body .ticket[data-ticket-state] .cmx-ttl{display:inline-grid;place-items:center;height:22px;padding:0 6px;box-sizing:border-box;border:2px solid #171916;border-radius:6px;background:#32E642;box-shadow:2px 2px 0 #171916;font:700 12px DejaVuMono,"DejaVu Sans Mono",monospace;white-space:nowrap;color:#171916}
+html.rn-cmx.rn-cmx-copyfail body .ticket[data-ticket-state] .cmx-ttl,
+html.rn-cmx.rn-cmx-copyfail body .ticket[data-ticket-state] .rn-sealed-check{display:none!important}
+html.rn-cmx body .ticket[data-ticket-state] .cmx-retry{display:none}
+html.rn-cmx.rn-cmx-copyfail body .ticket[data-ticket-state] .cmx-retry{display:inline-flex!important;align-items:center;min-height:32px!important;height:32px!important;width:auto!important;padding:0 12px!important;margin:6px 0 0!important;font-size:13px!important;align-self:flex-start}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary h1{font-size:var(--cmx-title,27px)!important;line-height:1.1!important;margin:10px 0 0!important;letter-spacing:-.03em!important}
+
+/* Delningsikonerna: 5 kolumner, jämna mellanrum över, mellan och under raderna */
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row:not([hidden]){display:grid!important;flex:1 1 auto!important;min-height:0!important;margin:0!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(3,var(--cmx-ico,48px))!important;grid-auto-rows:var(--cmx-ico,48px)!important;column-gap:8px!important;row-gap:0!important;align-content:space-evenly!important;justify-items:center!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-desktop{display:none!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-item{width:var(--cmx-ico,48px)!important;height:var(--cmx-ico,48px)!important;min-height:0!important;padding:0!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-item svg{width:100%!important;height:100%!important}
+
+/* ---------- Efter rivning: stubben ---------- */
+html.rn-cmx body .ticket[data-ticket-state] #result:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto auto!important;gap:6px!important;height:100%!important;opacity:1!important;visibility:visible!important;animation:none!important}
+html.rn-cmx.rn-cmx-pw body .ticket[data-ticket-state] #result:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:10px!important}
+html.rn-cmx body .ticket[data-ticket-state] #result>label,
+html.rn-cmx body .ticket[data-ticket-state] #result>.link-field{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;padding:0!important;margin:-1px!important}
+html.rn-cmx body .ticket[data-ticket-state] .cmx-cipher,
+html.rn-cmx body .ticket[data-ticket-state] .cmx-pwbox{grid-column:1/-1;grid-row:1;min-height:var(--cmx-ciph-min,34px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html.rn-cmx body .ticket[data-ticket-state] .cmx-cipher span{display:block;white-space:pre;font:var(--cmx-ciph-f,14px)/1.55 DejaVuMono,"DejaVu Sans Mono",monospace;color:rgba(23,25,22,.45)}
+html.rn-cmx body .ticket[data-ticket-state] .cmx-cipher.is-enc span{color:rgba(50,230,66,.85)}
+html.rn-cmx body .ticket[data-ticket-state] .cmx-pwbox{gap:8px}
+html.rn-cmx body .ticket[data-ticket-state] .cmx-pwbox[hidden]{display:none!important}
+html.rn-cmx body .ticket[data-ticket-state] .cmx-pwlabel{font:var(--cmx-pwlbl,14px) DejaVuMono,"DejaVu Sans Mono",monospace;letter-spacing:.06em;color:rgba(23,25,22,.6)}
+html.rn-cmx body .ticket[data-ticket-state] .cmx-pwvalue{font:700 var(--cmx-pwf,21px)/1.35 DejaVuMono,"DejaVu Sans Mono",monospace;word-break:break-all;color:#171916}
+html.rn-cmx body .ticket[data-ticket-state] .cmx-pwvalue .is-s{color:rgba(50,230,66,.55)}
+html.rn-cmx body .ticket[data-ticket-state] #copy-revoke,
+html.rn-cmx body .ticket[data-ticket-state] .cmx-showpw{grid-row:2;height:var(--cmx-stub-btn,52px)!important;min-height:0!important;width:100%!important;margin:0!important;white-space:nowrap!important;font-size:var(--cmx-rev-f,19px)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;padding:0 14px!important}
+html.rn-cmx.rn-cmx-pw body .ticket[data-ticket-state] #copy-revoke,
+html.rn-cmx.rn-cmx-pw body .ticket[data-ticket-state] .cmx-showpw{justify-content:center!important;padding:0 10px!important}
+html.rn-cmx.rn-cmx-pw body .ticket[data-ticket-state] #copy-revoke>span[aria-hidden]{display:none!important}
+html.rn-cmx body .ticket[data-ticket-state] .cmx-showpw{display:none!important}
+html.rn-cmx.rn-cmx-pw body .ticket[data-ticket-state] .cmx-showpw{display:flex!important;grid-column:2}
+html.rn-cmx body .ticket[data-ticket-state] .cmx-showpw[aria-pressed="true"]{background:#FFFEFA!important}
+html.rn-cmx body .ticket[data-ticket-state] #copy-again{grid-column:1/-1;grid-row:3;justify-self:center;width:auto!important;min-height:0!important;height:auto!important;padding:var(--cmx-link-pad,6px)!important;border:0!important;background:none!important;box-shadow:none!important;font-size:var(--cmx-link-f,14px)!important;color:rgba(23,25,22,.6)!important;text-decoration:underline!important;text-underline-offset:3px}
+
+/* ---------- Rivningen: stubben rivs snett nedåt och rätar upp sig ---------- */
+html.rn-cmx body .ticket:is([data-ticket-state=tearing],[data-ticket-state=torn]){gap:var(--cmx-gap,34px)!important}
+html.rn-cmx body .ticket:is([data-ticket-state=tearing],[data-ticket-state=torn])>.stub{transform-origin:10% 0!important;animation:cmx-tear 1370ms linear both!important}
+html.rn-cmx body .ticket:is([data-ticket-state=tearing],[data-ticket-state=torn])>.stub>#result{animation:none!important;opacity:1!important;pointer-events:auto!important}
+@keyframes cmx-tear{
+  0%,27.7%{transform:translateY(0);animation-timing-function:cubic-bezier(.3,1.4,.5,1)}
+  58.4%,69.3%{transform:translate(2px,calc(var(--cmx-rest-y,0px) - 2px)) rotate(1.6deg);animation-timing-function:cubic-bezier(.3,1.4,.5,1)}
+  100%{transform:translateY(var(--cmx-rest-y,0px)) rotate(0deg)}
+}
+
+
+/* ---------- Minskad rörelse ---------- */
+@media(prefers-reduced-motion:reduce){
+  html.rn-cmx body .ticket:is([data-ticket-state=tearing],[data-ticket-state=torn])>.stub{animation:none!important;transform:translateY(var(--cmx-rest-y,-6px))!important}
+  html.rn-cmx body .ticket[data-ticket-state] .editor textarea{transition:none!important}
+}
+
+/* ---------- Integration mot ticket.css ---------- */
+/* ticket.css flyttar #copy-revoke 48 px nedåt och lägger #copy-again absolut i botten. I mobilen följer båda stubbens rutnät. */
+html.rn-cmx body .ticket[data-ticket-state] .stub #result:not([hidden])>#copy-revoke{position:relative!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important}
+html.rn-cmx body .ticket[data-ticket-state] .stub #result:not([hidden])>#copy-again{position:relative!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;margin:0!important}
+/* ticket.css döljer #result efter rivningen (datorns "Visa länkar igen") och allt utom sin egen chifferyta. Mobilens stubbe visar sitt innehåll. */
+html.rn-cmx body .ticket[data-ticket-state] #result:not([hidden]),
+html.rn-cmx body .ticket[data-ticket-state] #result:not([hidden])>:not(.rn-cipher-layer){visibility:visible!important}
+html.rn-cmx body .ticket[data-ticket-state] #result:not([hidden])>button{pointer-events:auto!important}
+/* .editor har 26 px luft i botten för räknaren i datorn. Här ligger räknaren inne i textfältet. */
+html.rn-cmx body .ticket[data-ticket-state] .editor{padding-bottom:0!important}
+html.rn-cmx body .ticket[data-ticket-state]>.work>.eyebrow{line-height:22px!important}
+/* #create och #new-note ligger absolut i botten (ticket.css). Sammanfattningen behåller platsen för knappen. */
+html.rn-cmx body .ticket[data-ticket-state] #created-summary{padding:0 0 72px!important}
+/* KOPIERAD ✓ 24 h, i den ordningen */
+html.rn-cmx body .ticket[data-ticket-state] #created-summary .rn-sealed-status>span:nth-child(2){order:1}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary .rn-sealed-status>.rn-sealed-check{order:2}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary .rn-sealed-status>.cmx-ttl{order:3;text-transform:none}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary .rn-sealed-status{flex-direction:row!important;justify-content:flex-start!important}
+/* Textfältet: radhöjd som i prototypen */
+html.rn-cmx body .ticket[data-ticket-state] .editor textarea{line-height:22px!important}
+/* Skrivläget: grön fokusring som i prototypen */
+html.rn-cmx.rn-cmx-write body .ticket[data-ticket-state] .editor:focus-within{outline:3px solid #32E642!important;outline-offset:2px!important}
+/* ---------- Låga skärmar (iPhone SE): tätare luft så att stubben får plats ovanför adressfältet ---------- */
+html.rn-cmx.rn-cmx-se body .ticket[data-ticket-state]>.work{padding:12px 14px 14px!important}
+html.rn-cmx.rn-cmx-se body .ticket[data-ticket-state] .editor{margin-top:10px!important}
+html.rn-cmx.rn-cmx-se body .ticket[data-ticket-state] .control-row{padding-top:6px!important;margin-top:8px!important}
+html.rn-cmx.rn-cmx-se body .ticket[data-ticket-state] #editor-area{padding-bottom:68px!important}
+html.rn-cmx.rn-cmx-se body .ticket[data-ticket-state] #created-summary{padding-bottom:68px!important}
+html.rn-cmx.rn-cmx-se body .ticket[data-ticket-state]>.stub{padding:12px 16px 6px!important}
+/* Efter rivningen: etiketten och referensen på en rad */
+html.rn-cmx body .ticket[data-ticket-state]>.work>.eyebrow{white-space:nowrap!important;overflow:hidden!important}
+html.rn-cmx.rn-cmx-se body .ticket[data-ticket-state] #rn-ticket-reference{font-size:12px!important}
+/* ---------- Lösenordet: maskerat textfält (inget iOS-förslag) ---------- */
+html.rn-cmx body .ticket[data-ticket-state] #pw.cmx-pw-mask{-webkit-text-security:disc}
+html.rn-cmx body .ticket[data-ticket-state] #pw.cmx-pw-mask.cmx-pw-shown{-webkit-text-security:none}
+/* ---------- Låst skrivläge för lösenordet ---------- */
+html.rn-cmx.rn-cmx-pwwrite body .ticket[data-ticket-state]>.work{height:auto!important}
+html.rn-cmx.rn-cmx-pwwrite body .ticket[data-ticket-state] .editor textarea{height:var(--cmx-pwwrite-h,78px)!important}
+html.rn-cmx.rn-cmx-pwwrite body .ticket[data-ticket-state] .control-row:has(.validity){display:none!important}
+html.rn-cmx.rn-cmx-pwwrite body .ticket[data-ticket-state]>.stub{opacity:0!important;pointer-events:none!important}
+html.rn-cmx.rn-cmx-pwwrite body .ticket[data-ticket-state] #pw:not([hidden]){outline:3px solid #32E642!important;outline-offset:2px!important}
+/* ticket.css ger etiketten 6 px luft till vänster. Bocken ritas mitt i rutan, så rutan ska ligga i kanten. */
+html.rn-cmx body .ticket[data-ticket-state] .control-row:has(#protected)>label{padding:0!important}
+/* ---------- Fasta mått (justering LAST 2026-12-12), när de får plats ---------- */
+html.rn-cmx.rn-cmx-fix body .ticket[data-ticket-state]>.work{padding-top:14px!important}
+html.rn-cmx.rn-cmx-fix body .ticket[data-ticket-state]>.work>.eyebrow{min-height:20px!important;line-height:20px!important}
+html.rn-cmx.rn-cmx-fix body .ticket[data-ticket-state] #create,
+html.rn-cmx.rn-cmx-fix body .ticket[data-ticket-state] #new-note{height:53px!important;min-height:53px!important}
+html.rn-cmx.rn-cmx-fix body .ticket[data-ticket-state] #editor-area,
+html.rn-cmx.rn-cmx-fix body .ticket[data-ticket-state] #created-summary{padding-bottom:69px!important}
+html.rn-cmx.rn-cmx-fix body .ticket[data-ticket-state]>.stub{padding:10px 16px 8px!important}
+html.rn-cmx.rn-cmx-fix body .ticket[data-ticket-state] #result:not([hidden]){gap:6px!important;row-gap:6px!important}
+html.rn-cmx.rn-cmx-fix body .ticket[data-ticket-state] .cmx-cipher span{line-height:17.33px!important}
+html.rn-cmx.rn-cmx-fix body .ticket[data-ticket-state] .cmx-pwbox{min-height:52px}
+html.rn-cmx.rn-cmx-fix.rn-cmx-pwwrite body .ticket[data-ticket-state] .editor textarea{transition:height 380ms cubic-bezier(.2,.8,.2,1)!important}
+/* Delningsikonerna dyker upp från 520 ms, en var 55:e ms: tonas in och skalas från 0,5 till 1 på 200 ms */
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row:not([hidden]) .rn-share-item{animation:cmx-ico-in 200ms ease-out both,rn-share-pulse 2.4s ease-in-out infinite!important}
+@keyframes cmx-ico-in{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-item:nth-child(1){animation-delay:520ms,var(--d,0s)!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-item:nth-child(2){animation-delay:575ms,var(--d,0s)!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-item:nth-child(3){animation-delay:630ms,var(--d,0s)!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-item:nth-child(4){animation-delay:685ms,var(--d,0s)!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-item:nth-child(5){animation-delay:740ms,var(--d,0s)!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-item:nth-child(6){animation-delay:795ms,var(--d,0s)!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-item:nth-child(7){animation-delay:850ms,var(--d,0s)!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-item:nth-child(8){animation-delay:905ms,var(--d,0s)!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-item:nth-child(9){animation-delay:960ms,var(--d,0s)!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-item:nth-child(10){animation-delay:1015ms,var(--d,0s)!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-item:nth-child(11){animation-delay:1070ms,var(--d,0s)!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-item:nth-child(12){animation-delay:1125ms,var(--d,0s)!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-item:nth-child(13){animation-delay:1180ms,var(--d,0s)!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-item:nth-child(14){animation-delay:1235ms,var(--d,0s)!important}
+html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-item:nth-child(15){animation-delay:1290ms,var(--d,0s)!important}
+@media(prefers-reduced-motion:reduce){html.rn-cmx body .ticket[data-ticket-state] #created-summary #rn-share-row .rn-share-item{animation:none!important}}
+/* ---------- Justering efter rivning (Claude Design 14:29) ---------- */
+/* En gemensam höjd för den stora gröna knappen och Återkallelselänk */
+html.rn-cmx{--cmx-btn-h:56px}
+html.rn-cmx.rn-cmx-fix{--cmx-btn-h:53px}
+html.rn-cmx body .ticket[data-ticket-state] #create,
+html.rn-cmx body .ticket[data-ticket-state] #new-note,
+html.rn-cmx.rn-cmx-fix body .ticket[data-ticket-state] #create,
+html.rn-cmx.rn-cmx-fix body .ticket[data-ticket-state] #new-note{height:var(--cmx-btn-h)!important;min-height:var(--cmx-btn-h)!important}
+html.rn-cmx body .ticket[data-ticket-state] #copy-revoke,
+html.rn-cmx body .ticket[data-ticket-state] .cmx-showpw{height:var(--cmx-btn-h)!important}
+/* Kryptera ny anteckning lyfts 13 pt så att luften ovanför (till ikonerna) och nedanför (skuggan till rivkanten) blir lika */
+html.rn-cmx.rn-cmx-done body .ticket[data-ticket-state] #created-summary #new-note{bottom:10px!important}
+/* ---------- Låsta mått i hela kedjan (Claude Design 14:43) ---------- */
+/* Lösenordsfältet på samma rad som kryssrutan, Visa/Dölj inne i fältet */
+html.rn-cmx body .ticket[data-ticket-state] .control-row:has(#protected){gap:12px!important;min-height:44px!important;flex-wrap:nowrap!important}
+html.rn-cmx body .ticket[data-ticket-state] .control-row:has(#protected)>label{flex:none!important}
+html.rn-cmx body .ticket[data-ticket-state] .cmx-pwwrap{display:none}
+html.rn-cmx body .ticket[data-ticket-state] .control-row:has(#protected:checked) .cmx-pwwrap{display:block;position:relative;flex:1 1 auto;min-width:0}
+html.rn-cmx body .ticket[data-ticket-state] .control-row:has(#protected:checked)>label::after{content:none!important}
+html.rn-cmx body .ticket[data-ticket-state] .cmx-pwwrap #pw:not([hidden]){display:block!important;width:100%!important;height:44px!important;margin:0!important}
+html.rn-cmx body .ticket[data-ticket-state] .cmx-pwwrap #pw:not([hidden])+.cmx-peek{position:absolute!important;top:6px!important;right:6px!important;margin:0!important}
+/* Efter rivning: stubben står still och behåller höjden. Den övre delens rivna kant slutar glipan ovanför stubben. */
+/* Biljettens kontur (2 pt) försvinner vid rivningen, därför +2 px så att stubben står kvar på samma pixelrad. */
+html.rn-cmx.rn-cmx-done body .ticket[data-ticket-state]>.work{height:calc(var(--cmx-work-h) - var(--cmx-gap,14px) + 2px)!important}
+/* Delningsikonerna pulserar efter kopiering (Claude Design 15:01). Fördröjningen --d sätts i create-mobile.ts. */
+@keyframes rn-share-pulse{0%,100%{transform:scale(1.12)}50%{transform:scale(1.2544)}}
+/* Raden med kryssrutan är lika hög med och utan lösenord: etiketten är lika hög som lösenordsfältet (44 pt). */
+html.rn-cmx body .ticket[data-ticket-state] .control-row:has(#protected)>label{min-height:44px!important}
+/* ---------- Låsta fält och tangentbord, variant B (Claude Design 15:32) ---------- */
+/* Textfältet rullar internt och ändrar aldrig storlek */
+html.rn-cmx body .ticket[data-ticket-state] .editor textarea{overflow-y:auto!important;resize:none!important}
+/* ---------- Fokusmarkering (uppdrag 16:24) ----------
+   Samma markering på båda fälten: en stadig svart ring på utsidan av den befintliga kanten, som följer rundningen.
+   Ramen, måtten och paddingen ändras inte, och ringen visas direkt utan övergång.
+   Ringen sitter på .editor (textfältets ram) och på #pw (lösenordsfältets ram, som omsluter Visa).
+   Webbläsarens egen markering på själva textytan stängs av så att två markeringar inte ritas ovanpå varandra. */
+html.rn-cmx body .ticket[data-ticket-state] .editor,
+html.rn-cmx body .ticket[data-ticket-state] .cmx-pwwrap #pw{transition:none!important}
+html.rn-cmx body .ticket[data-ticket-state] .editor textarea:focus,
+html.rn-cmx body .ticket[data-ticket-state] .editor textarea:focus-visible{outline:none!important}
+html.rn-cmx body .ticket[data-ticket-state] .editor:focus-within,
+html.rn-cmx body .ticket[data-ticket-state] .cmx-pwwrap #pw:focus,
+html.rn-cmx body .ticket[data-ticket-state] .cmx-pwwrap #pw:focus-visible{outline:2px solid #171916!important;outline-offset:0!important}
+/* Lösenordsfältet utan iOS egen fältstil (inre skugga och egen ram), så att bara den ordinarie kanten och
+   fokusringen syns. Samma som textfältet, vars ram ligger på .editor. */
+html.rn-cmx body .ticket[data-ticket-state] .cmx-pwwrap #pw{-webkit-appearance:none!important;appearance:none!important;box-shadow:none!important;background-clip:padding-box}
+/* iOS förskjutning av den synliga ytan när tangentbordet kommer in motverkas (värdet räknas i create-mobile.ts).
+   Ingen övergång: sidan ska stå still, inte glida. */
+html.rn-cmx.rn-cmx-vvfix body{transform:translateY(var(--cmx-vvfix,0px))}

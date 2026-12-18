@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Statistik · Rabbit Notes</title>
+<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16"><link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48"><link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="/landing/stats.css">
+<script src="/landing/stats.js" defer></script>
+</head>
+<body>
+<header class="mast">
+  <div class="shell">
+    <div class="bar"><a class="brand" href="/">Rabbit<b>/</b>Notes</a><button type="button" class="lock" id="lock" hidden>Lås vyn</button></div>
+    <div class="intro"><h1>Statistik</h1><p class="updated" id="updated" hidden><strong>Uppdaterad</strong><span id="updated-time"></span></p></div>
+    <nav class="nav" id="nav" aria-label="Statistikens avsnitt" hidden><a href="#oversikt" aria-current="location">Översikt</a><a href="#trafik">Trafik</a><a href="#lankar">Länkar &amp; drift</a><a href="#per-dag">Per dag</a></nav>
+  </div>
+</header>
+
+<div class="shell" id="lock-screen">
+  <form class="locked panel" id="key-form" autocomplete="off">
+    <h2>Statistiken är låst</h2>
+    <p class="caption">Klistra in nyckeln för att visa siffrorna.</p>
+    <label class="sr" for="key">Nyckel</label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Nyckel">
+    <button type="submit" class="action primary-action" id="fetch">Visa statistik</button>
+    <p class="small status" id="status" role="status"></p>
+  </form>
+</div>
+
+<main class="shell" id="dashboard" hidden>
+  <section id="oversikt" aria-labelledby="overview-title">
+    <div class="section-title"><h2 id="overview-title">Sedan start</h2><p class="caption" id="since"></p></div>
+    <div class="kpis">
+      <div class="kpi"><span class="caption">Besök</span><strong id="k-visits">0</strong></div>
+      <div class="kpi"><span class="caption">Sidvisningar</span><strong id="k-views">0</strong></div>
+      <div class="kpi"><span class="caption">Skickade länkar</span><strong id="k-sent">0</strong></div>
+      <div class="kpi"><span class="caption">Öppnade länkar</span><strong id="k-opened">0</strong></div>
+    </div>
+    <div class="totals">
+      <div><span class="caption">Länkar per avsändare</span><b id="t-per">–</b></div>
+      <div><span class="caption">Återkallade</span><b id="t-revoked">0</b></div>
+      <div><span class="caption">Utgångna</span><b id="t-expired">0</b></div>
+    </div>
+  </section>
+
+  <section aria-label="Utveckling och jämförelse">
+    <div class="analytics">
+      <article class="panel">
+        <div class="panel-head"><div><h3>Senaste 30 dagarna</h3><p class="small" id="days-note"></p></div></div>
+        <div id="days"></div>
+        <div class="legend"><span>Unika besökare</span><span>Skickade länkar</span></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><h3>I dag och i går</h3><p class="small" id="cmp-note"></p></div><span class="chip">I dag pågår</span></div>
+        <div class="comparison" id="comparison"></div>
+        <p class="small" id="cmp-foot"></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="trafik" aria-labelledby="traffic-title">
+    <div class="section-title">
+      <div><h2 id="traffic-title">Trafik</h2><p class="caption" id="range-note" aria-live="polite"></p></div>
+      <div class="filters" aria-label="Period för fördelningar"><button type="button" aria-pressed="false" data-range="7">7 dagar</button><button type="button" aria-pressed="true" data-range="30">30 dagar</button><button type="button" aria-pressed="false" data-range="0">Allt</button></div>
+    </div>
+    <div class="traffic-grid">
+      <article class="panel hours">
+        <div class="panel-head"><div><h3>Trafik per timme</h3><p class="small">Sidvisningar per klockslag</p></div><span class="chip" id="peak"></span></div>
+        <div id="hours"></div>
+      </article>
+      <article class="panel"><h3>Populäraste sidor</h3><p class="small">Sidvisningar per sökväg</p><div id="pages"></div></article>
+    </div>
+    <div class="subgrid" id="audience"></div>
+  </section>
+
+  <section id="lankar" aria-labelledby="links-title">
+    <div class="section-title"><h2 id="links-title">Länkar &amp; drift</h2><p class="caption" id="link-range"></p></div>
+    <div class="subgrid" id="links"></div>
+  </section>
+
+  <section id="per-dag" aria-labelledby="daily-title">
+    <div class="section-title"><h2 id="daily-title">Per dag</h2><button type="button" class="action" id="csv">Ladda ned CSV</button></div>
+    <div class="panel table-panel table-wrap"><table aria-labelledby="daily-title"><thead><tr id="columns"></tr></thead><tbody id="daily"></tbody></table></div>
+  </section>
+
+  <details>
+    <summary>Så räknas statistiken</summary>
+    <p>Statistiken är anonym. Ett nytt besök räknas efter 30 minuters inaktivitet. Ett återbesök en annan dag räknas som ett nytt besök.</p>
+    <p>Unika besökare räknas separat för varje dygn med en kod i serverns minne som raderas varje natt. Därför går unika besökare inte att lägga ihop över flera dagar. För äldre dygn från tiden innan besök mättes visar besökskolumnen antalet unika den dagen.</p>
+  </details>
+</main>
+</body>
+</html>

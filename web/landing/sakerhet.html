@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Kryptering och säkerhet | Rabbit Notes</title>
+  <meta name="description" content="Så fungerar Rabbit Notes kryptering, nyckelhantering, engångslänkar och återkallelse. Läs även om säkerhetens begränsningar.">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16"><link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48"><link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FAF9F5"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rabbit/Notes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="canonical" href="https://rabbitnotes.se/sakerhet">
+  <link rel="alternate" hreflang="sv" href="https://rabbitnotes.se/sakerhet">
+  <link rel="alternate" hreflang="en" href="https://rabbitnotes.se/en/security">
+  <link rel="alternate" hreflang="x-default" href="https://rabbitnotes.se/sakerhet">
+  <link rel="stylesheet" href="/landing/styles.css">
+  <link rel="stylesheet" href="/landing/logo.css"><link rel="stylesheet" href="/landing/ticketmenu.css"><script src="/landing/ticketmenu.js" defer></script>
+  <link rel="stylesheet" href="/landing/sheet.css">
+  <script src="/landing/main.js" defer></script>
+<script src="/landing/security.js" defer></script><script src="/landing/i18n.js" defer></script></head>
+<body class="rn-sheet" data-theme="light">
+  <div class="rn-gutter" aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span>32</span><span>33</span><span>34</span><span>35</span><span>36</span><span>37</span><span>38</span><span>39</span><span>40</span><span>41</span><span>42</span><span>43</span><span>44</span><span>45</span><span>46</span><span>47</span><span>48</span><span>49</span><span>50</span><span>51</span><span>52</span><span>53</span><span>54</span><span>55</span><span>56</span><span>57</span><span>58</span><span>59</span><span>60</span><span>61</span><span>62</span><span>63</span><span>64</span><span>65</span><span>66</span><span>67</span><span>68</span><span>69</span><span>70</span><span>71</span><span>72</span><span>73</span><span>74</span><span>75</span><span>76</span><span>77</span><span>78</span><span>79</span><span>80</span><span>81</span><span>82</span><span>83</span><span>84</span><span>85</span><span>86</span><span>87</span><span>88</span><span>89</span><span>90</span><span>91</span><span>92</span><span>93</span><span>94</span><span>95</span><span>96</span><span>97</span><span>98</span><span>99</span></div>
+  <div class="rn-pageno" aria-hidden="true">SIDA 1 / 1</div>
+  <div class="page standalone" id="top">
+    <header class="header">
+      <div class="brand"><a class="mark rn-mark-logo" href="/" aria-label="Rabbit/Notes - Hem"><img class="rn-mark-img" src="/landing/rabbit-mark.png" alt="Rabbit/Notes" width="34" height="56"></a><a class="brand-name rn-logo" href="/" aria-label="Rabbit/Notes"><span class="rn-logo__l" aria-hidden="true">Rabbit</span><span class="rn-logo__s brand-slash" aria-hidden="true">/</span><span class="rn-logo__r" aria-hidden="true">Notes</span></a></div>
+      <nav class="header-nav" aria-label="Huvudnavigation">
+        <a href="/sa-fungerar-det">Så fungerar det</a>
+        <a href="/integritet">Integritet</a>
+        <a href="/sakerhet">Säkerhet</a> <a href="/fragor">Frågor</a>
+        <a class="nav-home" href="/">Hem</a>
+        <a class="header-create" href="/create">Skapa anteckning <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h16m-6-6 6 6-6 6"/></svg></a>
+      </nav>
+      <fieldset class="theme-switch" aria-label="Omgivande bakgrund">
+        <legend class="sr-only">Omgivande bakgrund</legend>
+        <button type="button" data-set-theme="light" aria-pressed="true">Ljust</button>
+        <button type="button" data-set-theme="dark" aria-pressed="false">Mörkt</button>
+      </fieldset>
+      <div class="theme-switch rn-lang-group" role="group" aria-label="Språk"><button type="button" data-rn-lang="sv" aria-label="Svenska" aria-pressed="true">SV</button><button type="button" data-rn-lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+    </header>
+
+    <main class="subpage"><section class='security-content'><span class='eyebrow'>SÄKERHET / TRANSPARENS</span><h1>Säkerhet som går att undersöka.</h1><p class='security-lead'>Du ska inte behöva lita blint på våra påståenden. Här beskriver vi hur Rabbit/Notes skyddar din anteckning, vilka begränsningar som finns och hur du själv kan undersöka tekniken.</p><article><h2>01. Kryptering i din webbläsare</h2><p>Anteckningen krypteras på din enhet innan den skickas till servern. Avsikten är att servern ska hantera krypterad information i stället för läsbar meddelandetext. Mottagarens webbläsare ansvarar för dekrypteringen.</p></article><article><h2>02. Kryptografisk arkitektur</h2><p>Den fastställda tekniska designriktningen omfattar följande kryptografiska byggstenar:</p><dl><dt>AES-256-GCM</dt><dd>Autentiserad kryptering med 256-bitars nycklar. Skyddar innehållets konfidentialitet och integritet.</dd><dt>HKDF-SHA-256</dt><dd>Härledning av kryptografiska nycklar för separata användningsområden.</dd><dt>PBKDF2-HMAC-SHA-256</dt><dd>Lösenordsbaserad nyckelhärledning som gör varje lösenordsgissning mer beräkningskrävande.</dd><dt>Web Crypto API</dt><dd>Webbläsarens inbyggda kryptografiska gränssnitt.</dd></dl><p>Algoritmernas namn är inte i sig ett säkerhetsbevis. Den faktiska implementationen och nyckelhanteringen måste också granskas.</p></article><article><h2>03. Engångsöppning och återkallelse</h2><p>Anteckningen är avsedd för en enda lyckad öppning. En separat återkallelselänk kan användas för att göra en ännu inte öppnad anteckning otillgänglig. Engångsöppning förhindrar inte mottagaren från att kopiera eller fotografera innehållet.</p></article><article><h2>04. Verifiera själv</h2><p>Följande demonstration använder webbläsarens Web Crypto API för att kryptera och dekryptera en exempeltext med AES-256-GCM. All bearbetning i demonstrationen sker lokalt.</p><label for='sec-input'>Exempeltext (endast påhittad testtext)</label><textarea autocomplete='off' spellcheck='false' id='sec-input' maxlength='1000'>Detta är ett kryptografiskt test.</textarea><div class='security-actions'><button id='sec-encrypt' type='button'>Kryptera</button><button id='sec-decrypt' type='button'>Dekryptera</button><button id='sec-tamper' type='button'>Manipulera data</button><button id='sec-wrong' type='button'>Testa fel nyckel</button></div><h3>Krypterad data</h3><pre id='sec-cipher'><span class="rn-lab-status">Inget test genomfört.</span></pre><h3>Testresultat</h3><pre id='sec-result' role='status' aria-live='polite'><span class="rn-lab-status">Välj ett test för att börja.</span></pre><p>Demonstrationen verifierar egenskaper hos AES-GCM i din webbläsare. Den är inte ett bevis för hela tjänstens säkerhet och kör inte produktens fullständiga krypteringsprotokoll.</p></article><article><h2>05. Undersök den verkliga tjänsten</h2><ol><li>Öppna utvecklarverktygen med F12 på datorn.</li><li>Välj fliken Network eller Nätverk.</li><li>Skapa en anteckning med en unik, påhittad testtext.</li><li>Inspektera innehållet i anropen till servern. Kontrollera om testtexten förekommer i läsbar form.</li><li>Öppna engångslänken på en annan enhet. Försök sedan öppna samma länk igen.</li><li>Skapa ytterligare en testanteckning och återkalla den innan den öppnas. Kontrollera att mottagarlänken inte längre fungerar.</li></ol><p>En nätverkskontroll kan visa vad som skickas i de observerade anropen, men bevisar inte ensam att alla nycklar och uppgifter hanteras korrekt.</p><a class='security-cta' href='/create'>Öppna tjänsten</a></article><article><h2>06. Genomförda säkerhetstester</h2><p>Projektet har genomfört interna säkerhetstester under utvecklingen. Verifierbara resultat för den aktuella versionen har ännu inte publicerats.</p><p>Dessa resultat gäller de versioner som testades. De är inte en oberoende revision eller en garanti för den aktuella driftsatta versionen. Fullständiga reproducerbara testunderlag är ännu inte publicerade här.</p></article><article><h2>07. Hotmodell och begränsningar</h2><ul><li>En komprometterad enhet eller webbläsare kan läsa information innan kryptering eller efter dekryptering.</li><li>En manipulerad webbklient kan äventyra krypteringen.</li><li>Den som får tillgång till en oskyddad mottagarlänk kan försöka öppna anteckningen.</li><li>Svaga lösenord kan vara möjliga att gissa.</li><li>Engångsöppning garanterar inte att mottagaren glömmer eller raderar innehållet.</li><li>Ingen kryptografisk tjänst kan garantera absolut säkerhet.</li></ul></article><article><h2>08. Oberoende säkerhetsgranskning</h2><p>Ingen oberoende säkerhetsgranskning har gjorts ännu. Krypteringen sker i din webbläsare och går att kontrollera med demonstrationen och verifieringsguiden här på sidan. Tjänsten gör inga anspråk på extern certifiering.</p></article></section></main>
+
+    <footer class="footer">
+      <strong>Rabbit<span class="brand-slash">/</span>Notes</strong>
+      <nav aria-label="Sidfotsnavigation">
+        <span class="fn-pair"><a href="/create">Skapa anteckning</a><span aria-hidden="true">·</span></span>
+        <span class="fn-pair"><a href="/sa-fungerar-det">Så fungerar det</a><span aria-hidden="true">·</span></span>
+        <span class="fn-pair"><a href="/integritet">Integritet</a><span aria-hidden="true">·</span></span>
+        <span class="fn-pair"><a href="/sakerhet">Säkerhet</a><span aria-hidden="true">·</span></span>
+        <span class="fn-pair"><a href="/fragor">Frågor</a><span aria-hidden="true">·</span></span>
+        <a href="mailto:info@aimstudios.se">Kontakt</a>
+      </nav>
+      <a class="back-top" href="#top">Till toppen</a>
+    </footer>
+  </div>
+</body>
+</html>

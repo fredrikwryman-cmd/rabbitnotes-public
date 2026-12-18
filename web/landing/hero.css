@@ -1,0 +1,289 @@
+/* Rabbit/Notes · Hero Helhet 02 Avkrypteringen (bygger på Hero 05)
+   Låst 2026-12-12 av Fredrik. Laddas bara på / och /en/.
+   Utan JS ändrar filen ingenting: sidan visas i slutläget. */
+
+/* RN-AVVIKELSE: ordmärkets storleksregler (44/32 px) är borttagna på Fredriks beslut 12 dec 2026.
+   Slutläget ska vara identiskt med sidan som den var före animationen. */
+
+/* Mål som avkrypteras: originaltexten ligger kvar i DOM:en men blir genomskinlig */
+/* RN-AVVIKELSE: skärpt väljare, annars vinner styles.css regel .rn-hero2 h1,.rn-hero2 p{position:static!important}
+   och teckenlagren hamnar fel (underrubriken ovanpå rubriken på en enda rad). */
+html body .rn-hero-on { position: relative !important; }
+/* RN-AVVIKELSE: knapptexten får inte radbrytas i teckenlagret, annars hamnar den på två rader under animationen. */
+html body [data-hero="btn-text"] .rn-hero-layer { white-space: nowrap; }
+.rn-hero-on,
+.rn-hero-on :not(.rn-hero-layer):not(.rn-hero-layer *) {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Teckenlagret (aria-hidden) ligger exakt ovanpå originalet */
+.rn-hero-layer {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  pointer-events: none;
+  -webkit-text-fill-color: currentColor;
+}
+.rn-hero-w { white-space: nowrap; }
+.rn-hero-c {
+  display: inline-block;
+  white-space: pre;
+  text-align: center;
+  transition: opacity 190ms cubic-bezier(0, 0, .2, 1);
+}
+.rn-hero-c.is-h { opacity: 0; }
+.rn-hero-c.is-t { opacity: 0; transition: none; }
+/* Knapptexten avkrypteras med mörka slumptecken */
+.rn-hero-c.is-s.is-d {
+  color: rgba(23, 25, 22, .55) !important;
+  -webkit-text-fill-color: rgba(23, 25, 22, .55) !important;
+}
+.rn-hero-c.is-s {
+  font-family: DejaVuMono, "DejaVu Sans Mono", monospace;
+  color: rgba(50, 230, 66, .55) !important;
+  -webkit-text-fill-color: rgba(50, 230, 66, .55) !important;
+}
+
+/* Kaninloggan: skanning uppifrån och ned, sedan förstoring och vickning */
+.rn-hero-mark { position: relative; }
+.rn-hero-mark img { clip-path: inset(0 0 100% 0); transform-origin: 50% 60%; }
+.rn-hero-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0 -4px;
+  background: linear-gradient(to top, #32E642 0 3px, transparent 3px);
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+.rn-hero-mark.is-run img {
+  animation:
+    rn-hero-scan 832ms linear forwards,
+    rn-hero-wiggle 768ms linear 960ms both,
+    rn-hero-jump 650ms linear 4400ms;
+}
+.rn-hero-mark.is-run::after { animation: rn-hero-line 832ms linear forwards; }
+
+@keyframes rn-hero-scan {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes rn-hero-line {
+  0%   { transform: translateY(-100%); opacity: 1; }
+  99%  { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+@keyframes rn-hero-wiggle {
+  0% { transform: scale(1.000) rotate(0.00deg); }
+  5% { transform: scale(1.146) rotate(0.00deg); }
+  10% { transform: scale(1.228) rotate(0.00deg); }
+  15% { transform: scale(1.269) rotate(0.00deg); }
+  20% { transform: scale(1.280) rotate(0.00deg); }
+  25% { transform: scale(1.272) rotate(3.83deg); }
+  30% { transform: scale(1.251) rotate(7.07deg); }
+  35% { transform: scale(1.225) rotate(9.24deg); }
+  40% { transform: scale(1.195) rotate(10.00deg); }
+  45% { transform: scale(1.164) rotate(9.24deg); }
+  50% { transform: scale(1.135) rotate(7.07deg); }
+  55% { transform: scale(1.109) rotate(3.83deg); }
+  60% { transform: scale(1.085) rotate(0.00deg); }
+  65% { transform: scale(1.064) rotate(-3.35deg); }
+  70% { transform: scale(1.046) rotate(-5.30deg); }
+  75% { transform: scale(1.031) rotate(-5.77deg); }
+  80% { transform: scale(1.020) rotate(-5.00deg); }
+  85% { transform: scale(1.011) rotate(-3.46deg); }
+  90% { transform: scale(1.005) rotate(-1.77deg); }
+  95% { transform: scale(1.001) rotate(-0.48deg); }
+  100% { transform: scale(1.000) rotate(0.00deg); }
+}
+
+/* Knapp, länk och etiketter: dolda tills förloppet startar */
+.rn-hero-el { opacity: 0; }
+html.rn-hero-run .rn-hero-el.is-btn {
+  animation:
+    rn-hero-rise 400ms cubic-bezier(0, 0, .2, 1) 2300ms both,
+    rn-hero-btnpress 650ms linear 6000ms;
+}
+html.rn-hero-run .rn-hero-el.is-btn { --rn-rise: 16px; }
+html.rn-hero-run .rn-hero-el.is-how { --rn-rise: 10px; animation: rn-hero-rise 400ms cubic-bezier(0, 0, .2, 1) 3000ms both; }
+html.rn-hero-run .rn-hero-el.is-chip {
+  animation:
+    rn-hero-fade 120ms linear var(--rn-delay, 3300ms) both,
+    rn-hero-pop 420ms cubic-bezier(.3, 1.6, .5, 1) var(--rn-delay, 3300ms) both;
+}
+
+/* Ordmärket trycks och fjädrar två gånger */
+html.rn-hero-run .rn-hero-wordpress { animation: rn-hero-wordpress 650ms linear 5250ms; }
+
+@keyframes rn-hero-rise {
+  from { opacity: 0; translate: 0 var(--rn-rise, 16px); }
+  to   { opacity: 1; translate: 0 0; }
+}
+@keyframes rn-hero-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rn-hero-pop  { from { scale: .7; } to { scale: 1; } }
+
+/* Kaninen trycks ihop, hoppar 46 px och snurrar ett varv, landar med hoptryckning */
+@keyframes rn-hero-jump {
+  0% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+  2.5% { transform: translateY(-3.609px) rotate(0deg) scale(1.05, 0.93); }
+  5% { transform: translateY(-7.196px) rotate(0deg) scale(1.087, 0.879); }
+  7.5% { transform: translateY(-10.738px) rotate(0deg) scale(1.1, 0.86); }
+  10% { transform: translateY(-14.215px) rotate(0deg) scale(1.087, 0.879); }
+  12.5% { transform: translateY(-17.603px) rotate(0deg) scale(1.05, 0.93); }
+  15% { transform: translateY(-20.884px) rotate(0deg) scale(1, 1); }
+  17.5% { transform: translateY(-24.035px) rotate(0.328deg) scale(1, 1); }
+  20% { transform: translateY(-27.038px) rotate(1.381deg) scale(1, 1); }
+  22.5% { transform: translateY(-29.875px) rotate(3.287deg) scale(1, 1); }
+  25% { transform: translateY(-32.527px) rotate(6.207deg) scale(1, 1); }
+  27.5% { transform: translateY(-34.979px) rotate(10.359deg) scale(1, 1); }
+  30% { transform: translateY(-37.215px) rotate(16.041deg) scale(1, 1); }
+  32.5% { transform: translateY(-39.221px) rotate(23.676deg) scale(1, 1); }
+  35% { transform: translateY(-40.986px) rotate(33.892deg) scale(1, 1); }
+  37.5% { transform: translateY(-42.498px) rotate(47.671deg) scale(1, 1); }
+  40% { transform: translateY(-43.749px) rotate(66.639deg) scale(1, 1); }
+  42.5% { transform: translateY(-44.729px) rotate(93.572deg) scale(1, 1); }
+  45% { transform: translateY(-45.434px) rotate(132.474deg) scale(1, 1); }
+  47.5% { transform: translateY(-45.858px) rotate(182.566deg) scale(1, 1); }
+  50% { transform: translateY(-46px) rotate(228.877deg) scale(1, 1); }
+  52.5% { transform: translateY(-45.858px) rotate(262.769deg) scale(1, 1); }
+  55% { transform: translateY(-45.434px) rotate(286.969deg) scale(1, 1); }
+  57.5% { transform: translateY(-44.729px) rotate(304.822deg) scale(1, 1); }
+  60% { transform: translateY(-43.749px) rotate(318.386deg) scale(1, 1); }
+  62.5% { transform: translateY(-42.498px) rotate(328.895deg) scale(1, 1); }
+  65% { transform: translateY(-40.986px) rotate(337.123deg) scale(1, 1); }
+  67.5% { transform: translateY(-39.221px) rotate(343.584deg) scale(1, 1); }
+  70% { transform: translateY(-37.215px) rotate(348.633deg) scale(1, 1); }
+  72.5% { transform: translateY(-34.979px) rotate(352.525deg) scale(1, 1); }
+  75% { transform: translateY(-32.527px) rotate(355.452deg) scale(1, 1); }
+  77.5% { transform: translateY(-29.875px) rotate(357.56deg) scale(1, 1); }
+  80% { transform: translateY(-27.038px) rotate(358.962deg) scale(1, 1); }
+  82.5% { transform: translateY(-24.035px) rotate(359.751deg) scale(1, 1); }
+  85% { transform: translateY(-20.884px) rotate(360deg) scale(1, 1); }
+  87.5% { transform: translateY(-17.603px) rotate(360deg) scale(1.05, 0.94); }
+  90% { transform: translateY(-14.215px) rotate(360deg) scale(1.087, 0.896); }
+  92.5% { transform: translateY(-10.738px) rotate(360deg) scale(1.1, 0.88); }
+  95% { transform: translateY(-7.196px) rotate(360deg) scale(1.087, 0.896); }
+  97.5% { transform: translateY(-3.609px) rotate(360deg) scale(1.05, 0.94); }
+  100% { transform: translateY(0px) rotate(360deg) scale(1, 1); }
+}
+
+/* Två tryck à 300 ms med 350 ms mellanrum: 65 ms ner, 235 ms fjädrande släpp */
+@keyframes rn-hero-wordpress {
+  0% { scale: 1; }
+  1.923% { scale: 0.985; }
+  3.846% { scale: 0.969; }
+  5.769% { scale: 0.954; }
+  7.692% { scale: 0.938; }
+  9.615% { scale: 0.923; }
+  11.538% { scale: 0.934; }
+  13.462% { scale: 0.951; }
+  15.385% { scale: 0.967; }
+  17.308% { scale: 0.978; }
+  19.231% { scale: 0.986; }
+  21.154% { scale: 0.992; }
+  23.077% { scale: 0.996; }
+  25% { scale: 0.998; }
+  26.923% { scale: 1; }
+  28.846% { scale: 1; }
+  30.769% { scale: 1; }
+  32.692% { scale: 1; }
+  34.615% { scale: 1; }
+  36.538% { scale: 1; }
+  38.462% { scale: 1; }
+  40.385% { scale: 1; }
+  42.308% { scale: 1; }
+  44.231% { scale: 1; }
+  46.154% { scale: 1; }
+  48.077% { scale: 1; }
+  50% { scale: 1; }
+  51.923% { scale: 1; }
+  53.846% { scale: 1; }
+  55.769% { scale: 0.985; }
+  57.692% { scale: 0.969; }
+  59.615% { scale: 0.954; }
+  61.538% { scale: 0.938; }
+  63.462% { scale: 0.923; }
+  65.385% { scale: 0.934; }
+  67.308% { scale: 0.951; }
+  69.231% { scale: 0.967; }
+  71.154% { scale: 0.978; }
+  73.077% { scale: 0.986; }
+  75% { scale: 0.992; }
+  76.923% { scale: 0.996; }
+  78.846% { scale: 0.998; }
+  80.769% { scale: 1; }
+  82.692% { scale: 1; }
+  84.615% { scale: 1; }
+  86.538% { scale: 1; }
+  88.462% { scale: 1; }
+  90.385% { scale: 1; }
+  92.308% { scale: 1; }
+  94.231% { scale: 1; }
+  96.154% { scale: 1; }
+  98.077% { scale: 1; }
+  100% { scale: 1; }
+}
+
+/* Knappen: samma tryck, 4 px ner åt höger, skuggan 4 px till 0 */
+@keyframes rn-hero-btnpress {
+  0% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  1.923% { translate: 0.769px 0.769px; box-shadow: 3.231px 3.231px 0 #171916; }
+  3.846% { translate: 1.538px 1.538px; box-shadow: 2.462px 2.462px 0 #171916; }
+  5.769% { translate: 2.308px 2.308px; box-shadow: 1.692px 1.692px 0 #171916; }
+  7.692% { translate: 3.077px 3.077px; box-shadow: 0.923px 0.923px 0 #171916; }
+  9.615% { translate: 3.846px 3.846px; box-shadow: 0.154px 0.154px 0 #171916; }
+  11.538% { translate: 3.302px 3.302px; box-shadow: 0.698px 0.698px 0 #171916; }
+  13.462% { translate: 2.427px 2.427px; box-shadow: 1.573px 1.573px 0 #171916; }
+  15.385% { translate: 1.662px 1.662px; box-shadow: 2.338px 2.338px 0 #171916; }
+  17.308% { translate: 1.089px 1.089px; box-shadow: 2.911px 2.911px 0 #171916; }
+  19.231% { translate: 0.689px 0.689px; box-shadow: 3.311px 3.311px 0 #171916; }
+  21.154% { translate: 0.413px 0.413px; box-shadow: 3.587px 3.587px 0 #171916; }
+  23.077% { translate: 0.222px 0.222px; box-shadow: 3.778px 3.778px 0 #171916; }
+  25% { translate: 0.088px 0.088px; box-shadow: 3.912px 3.912px 0 #171916; }
+  26.923% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  28.846% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  30.769% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  32.692% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  34.615% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  36.538% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  38.462% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  40.385% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  42.308% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  44.231% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  46.154% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  48.077% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  50% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  51.923% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  53.846% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  55.769% { translate: 0.769px 0.769px; box-shadow: 3.231px 3.231px 0 #171916; }
+  57.692% { translate: 1.538px 1.538px; box-shadow: 2.462px 2.462px 0 #171916; }
+  59.615% { translate: 2.308px 2.308px; box-shadow: 1.692px 1.692px 0 #171916; }
+  61.538% { translate: 3.077px 3.077px; box-shadow: 0.923px 0.923px 0 #171916; }
+  63.462% { translate: 3.846px 3.846px; box-shadow: 0.154px 0.154px 0 #171916; }
+  65.385% { translate: 3.302px 3.302px; box-shadow: 0.698px 0.698px 0 #171916; }
+  67.308% { translate: 2.427px 2.427px; box-shadow: 1.573px 1.573px 0 #171916; }
+  69.231% { translate: 1.662px 1.662px; box-shadow: 2.338px 2.338px 0 #171916; }
+  71.154% { translate: 1.089px 1.089px; box-shadow: 2.911px 2.911px 0 #171916; }
+  73.077% { translate: 0.689px 0.689px; box-shadow: 3.311px 3.311px 0 #171916; }
+  75% { translate: 0.413px 0.413px; box-shadow: 3.587px 3.587px 0 #171916; }
+  76.923% { translate: 0.222px 0.222px; box-shadow: 3.778px 3.778px 0 #171916; }
+  78.846% { translate: 0.088px 0.088px; box-shadow: 3.912px 3.912px 0 #171916; }
+  80.769% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  82.692% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  84.615% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  86.538% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  88.462% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  90.385% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  92.308% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  94.231% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  96.154% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  98.077% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+  100% { translate: 0px 0px; box-shadow: 4px 4px 0 #171916; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rn-hero-el { opacity: 1; animation: none !important; }
+  .rn-hero-mark img { clip-path: none; animation: none !important; }
+  .rn-hero-mark::after { display: none; }
+}

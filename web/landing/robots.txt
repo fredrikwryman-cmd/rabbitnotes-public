@@ -1,0 +1,96 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://rabbitnotes.se/sitemap.xml
+
+# Insamling for AI-traning. Varje grupp nedan ar fristaende: en robot foljer bara
+# den mest specifika gruppen som matchar dess namn och arver ingenting fran *.
+# Informationssidorna lamnas tillgangliga; app-, lasar- och aterkallelsesidorna samt
+# API:et ar undantagna.
+# Google-Extended och Applebot-Extended ar kontrolltoken, inte crawlers: de styr hur
+# redan insamlat innehall far anvandas och hamtar inga sidor sjalva.
+
+# GPTBot – OpenAI, insamling for traning av generativa modeller
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /n
+Disallow: /r
+Disallow: /create
+Disallow: /sv/n
+Disallow: /en/n
+Disallow: /sv/r
+Disallow: /en/r
+
+# ClaudeBot – Anthropic, insamling for traning
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /n
+Disallow: /r
+Disallow: /create
+Disallow: /sv/n
+Disallow: /en/n
+Disallow: /sv/r
+Disallow: /en/r
+
+# CCBot – Common Crawl, oppen datamangd som anvands till traning
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+Disallow: /n
+Disallow: /r
+Disallow: /create
+Disallow: /sv/n
+Disallow: /en/n
+Disallow: /sv/r
+Disallow: /en/r
+
+# Google-Extended – Googles kontrolltoken, inte en crawler
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /n
+Disallow: /r
+Disallow: /create
+Disallow: /sv/n
+Disallow: /en/n
+Disallow: /sv/r
+Disallow: /en/r
+
+# Applebot-Extended – Apples kontrolltoken, inte en crawler
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /n
+Disallow: /r
+Disallow: /create
+Disallow: /sv/n
+Disallow: /en/n
+Disallow: /sv/r
+Disallow: /en/r
+
+# meta-externalagent – Meta, insamling for traning
+User-agent: meta-externalagent
+Allow: /
+Disallow: /api/
+Disallow: /n
+Disallow: /r
+Disallow: /create
+Disallow: /sv/n
+Disallow: /en/n
+Disallow: /sv/r
+Disallow: /en/r
+
+# Bytespider – ByteDance
+User-agent: Bytespider
+Allow: /
+Disallow: /api/
+Disallow: /n
+Disallow: /r
+Disallow: /create
+Disallow: /sv/n
+Disallow: /en/n
+Disallow: /sv/r
+Disallow: /en/r

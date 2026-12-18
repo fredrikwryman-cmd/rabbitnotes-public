@@ -1,0 +1,119 @@
+/* Rabbit/Notes · Spiralblocket (bakgrund som anteckningsark)
+   Låst 2026-12-12 av Fredrik. Ersätter sidans ljusa och mörka bakgrund.
+   Ljust tema: kritvit ram #FFFFFF, högre ringar. Mörkt tema: ram #1D1721.
+   Aktiveras med klassen rn-sheet på <body>.
+   Inga inline-stilar, inga externa resurser. Spiralen är en egen SVG-fil. */
+
+/* Ljust tema (standard) */
+/* RN-ARK-2 (Fredrik 12 dec): ingen ram, arket går ut i kanterna.
+   RN-ARK-3 (Fredrik 12 dec): ringarna och hålen är ersatta av en perforering längs överkanten.
+   RN-ARK-5 (Fredrik 12 dec): ringarna provades och togs bort igen; ytan ovanför perforeringen halverad. */
+html:has(body.rn-sheet) { background: #F2EDE1 !important; }
+html body.rn-sheet { --rn-holes: url("/landing/assets/perforering.svg"); --rn-band: 56px; }
+
+/* RN-AVVIKELSE: mörkt tema styrs av sajtens knappar Ljust/Mörkt, inte av prefers-color-scheme.
+   På sidor med rn-sheet sätter main.js temat på <html data-theme>, och body behåller ljusa färger
+   så att texten går att läsa på det ljusa arket. */
+
+html body.rn-sheet {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin: 0 !important;
+  background-color: #F2EDE1 !important;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 47px, rgba(23, 25, 22, .10) 47px 48px) !important;
+  background-position: 0 calc(var(--rn-band) + 24px) !important;
+  background-size: 100% calc(100% - var(--rn-band) - 24px) !important;
+  background-repeat: no-repeat !important;
+  padding-top: var(--rn-band) !important;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Perforering längs överkanten */
+html body.rn-sheet::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--rn-band) + 16px);
+  height: 6px;
+  background: var(--rn-holes) repeat-x 0 0 / 12px 6px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Vikveck tvärs över arket och en svag suddfläck nertill. Ligger ovanpå allt. */
+html body.rn-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(90deg, transparent, rgba(23, 25, 22, .06) 10%, rgba(255, 255, 255, .7) 50%, rgba(23, 25, 22, .06) 90%, transparent) 0 1160px / 100% 2px no-repeat,
+    radial-gradient(ellipse 130px 35px at 230px calc(100% - 255px), rgba(23, 25, 22, .05), transparent 70%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Radnummer lodrätt i vänstermarginalen, ett per linje */
+.rn-gutter {
+  position: absolute;
+  left: 0;
+  top: calc(var(--rn-band) + 24px);
+  bottom: 0;
+  width: 58px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: 12px;
+  box-sizing: border-box;
+  border-right: 1px solid rgba(23, 25, 22, .10);
+  font: 13px DejaVuMono, "DejaVu Sans Mono", monospace;
+  color: rgba(23, 25, 22, .4);
+  pointer-events: none;
+  user-select: none;
+}
+.rn-gutter span {
+  flex: 0 0 48px;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 6px;
+  box-sizing: border-box;
+}
+
+/* Sidnummer nere till höger */
+.rn-pageno {
+  position: absolute;
+  right: 44px;
+  bottom: 30px;
+  font: 700 14px DejaVuMono, "DejaVu Sans Mono", monospace;
+  letter-spacing: .1em;
+  color: rgba(23, 25, 22, .6);
+  pointer-events: none;
+}
+
+/* RN-SPIRAL (byggdirektiv 4.1): innehållet börjar 96 px in på dator, så det inte krockar med radnumren. */
+@media (min-width: 701px) {
+  html body.rn-sheet > .page { padding-left: 76px !important; }
+  html body.rn-sheet > .page .header { width: auto !important; max-width: 100%; }
+}
+
+/* RN-SPIRAL: på mobil sitter headern högt upp, så arket får luft upptill och ringarna inte täcker loggan och Meny. */
+@media (max-width: 700px) {
+  html body.rn-sheet { --rn-band: 20px; padding-top: calc(var(--rn-band) + 30px) !important; }
+}
+
+/* Mobil: smalare ram, radnumren döljs så att de inte krockar med innehållet */
+@media (max-width: 700px) {
+  .rn-gutter { display: none; }
+  .rn-pageno { right: 20px; bottom: 18px; }
+}
+
+/* RN-BAND (Fredrik 12 dec): tom yta ovanför perforeringen, och på dator fyller överdelen hela första skärmen så att Skriv → Dela → Öppna hamnar under kanten. */
+@media (min-width: 701px) {
+  html body.rn-sheet .rn-hero2 { min-height: calc(100vh - 314px); }
+}

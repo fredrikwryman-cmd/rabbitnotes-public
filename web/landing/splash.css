@@ -1,0 +1,21 @@
+/* GPT-009 — approved Claude Design Genie and the existing, slowed flame transition. */
+html.rn-splash-lock { overflow:hidden; }
+.rn-splash { position:fixed; inset:0; z-index:2147483000; overflow:hidden; background:#e9cdb2; --rn-burn:0px; }
+.rn-splash[data-phase="fire"] { background:transparent; }
+.rn-splash__stage, .rn-splash__burn { position:absolute; inset:0; }
+.rn-splash__burn { clip-path:inset(0 0 var(--rn-burn) 0); }
+.rn-splash__genie, .rn-splash__fire { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.rn-splash__fire { pointer-events:none; }
+.rn-splash [hidden] { display:none!important; }
+.rn-splash__skip { position:absolute; right:max(24px,env(safe-area-inset-right)); bottom:max(24px,env(safe-area-inset-bottom)); z-index:2; min-height:44px; padding:6px 4px; background:none; border:0; font:700 13px/1.2 OpenSans,sans-serif; color:#41382e; white-space:nowrap; cursor:pointer; }
+.rn-splash__skip:hover,.rn-splash__skip:focus-visible { text-decoration:underline; }
+.rn-splash__skip:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.rn-splash[data-phase="fire"] .rn-splash__skip { color:#171916; background:#faf9f5; border-radius:4px; }
+.rn-splash--skip { animation:rn-splash-fade-out 200ms linear both; }
+@keyframes rn-splash-fade-out { from{opacity:1}to{opacity:0} }
+@media (prefers-reduced-motion:reduce) { .rn-splash--skip{animation:none;opacity:0} }
+
+/* New background is dark; retain a real, localized, high-contrast skip control. */
+.rn-splash{background:#1d1d1b}
+.rn-splash[data-phase="fire"]{background:transparent}
+.rn-splash__skip{right:max(80px,7vw,env(safe-area-inset-right));color:#171916;background:#faf9f5;border-radius:4px;padding:8px 12px}
