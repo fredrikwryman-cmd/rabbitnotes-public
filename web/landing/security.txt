@@ -1,0 +1,4 @@
+Contact: mailto:security@rabbitnotes.se
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: sv, en
+Canonical: https://rabbitnotes.se/.well-known/security.txt

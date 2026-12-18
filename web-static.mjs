@@ -71,6 +71,8 @@ export function loadWeb(root){
  add('/sw.js',join(root,'landing/sw.js'),'text/javascript; charset=utf-8');
  // RN-SEO-05: live sedan lanseringen; informationssidorna svarar utan noindex.
  add('/robots.txt',join(root,'landing/robots.txt'),'text/plain; charset=utf-8');
+ // RN-SECURITY-TXT: contact for vulnerability reports (RFC 9116).
+ add('/.well-known/security.txt',join(root,'landing/security.txt'),'text/plain; charset=utf-8');
  add('/sitemap.xml',join(root,'landing/sitemap.xml'),'application/xml; charset=utf-8');
  // RN-EN-06A: English information pages. Separate stable URLs under /en/, which do not
  // collide with the /sv/n, /en/n, /sv/r and /en/r reader aliases built below.
