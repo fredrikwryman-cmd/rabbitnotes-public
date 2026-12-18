@@ -45,6 +45,8 @@
           <li><span class="step-number">02</span><h2 class="rn-info-subheading">Dela</h2><p>Kopiera engångslänken och skicka den själv.</p></li>
           <li><span class="step-number">03</span><h2 class="rn-info-subheading">Öppna</h2><p>Mottagaren öppnar aktivt. Samma länk kan inte öppna anteckningen igen.</p></li>
         </ol>
+        <h2 class="rn-info-subheading">Vad händer under ytan?</h2>
+        <ul><li><strong>Nyckeln stannar i länken:</strong> När du skapar en anteckning genereras en slumpmässig 256-bitars krypteringsnyckel lokalt i din webbläsare. Nyckeln placeras efter # i webbadressen, en del som webbläsare aldrig skickar till servern.</li><li><strong>Valfritt eget lösenord:</strong> Lägger du till ett lösenord bearbetas det med PBKDF2-SHA-256 (600 000 iterationer) och vävs in i nyckeln. Utan rätt lösenord går anteckningen inte att låsa upp, även om någon kommer över hela länken.</li><li><strong>Återkalla innan öppning:</strong> Du får en separat återkallelselänk när anteckningen skapas. Med den kan du radera en oöppnad anteckning från databasen i förtid.</li></ul>
       </section></main>
 
     <footer class="footer">

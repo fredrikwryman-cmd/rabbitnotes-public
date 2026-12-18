@@ -46,6 +46,8 @@
           <li><span class="step-number">02</span><h2 class="rn-info-subheading">Share the link</h2><p>The note is encrypted in your browser. The encryption key is contained in the URL fragment, which is not sent to the server in the page request.</p></li>
           <li><span class="step-number">03</span><h2 class="rn-info-subheading">Retrieve the note</h2><p>The recipient opens the link and retrieves the encrypted note. The note is deleted from the active database during retrieval.</p></li>
         </ol>
+        <h2 class="rn-info-subheading">What happens under the hood?</h2>
+        <ul><li><strong>The key stays in the link:</strong> When you create a note, a random 256-bit encryption key is generated locally in your browser. The key is placed after the # in the URL, a part that browsers never send to the server.</li><li><strong>Optional custom password:</strong> If you add a password, it is processed with PBKDF2-SHA-256 (600,000 iterations) and woven into the key. Without the right password the note cannot be unlocked, even if someone obtains the full link.</li><li><strong>Revoke before opening:</strong> You receive a separate revocation link when the note is created. With it you can delete an unopened note from the database ahead of time.</li></ul>
         <h2 class="rn-info-subheading">Revoke or expire</h2>
         <p>You can revoke an unopened note using a separate revocation link. Notes also become unavailable when their selected expiration time is reached.</p>
         <h2 class="rn-info-subheading">What one-time sharing cannot prevent</h2>
