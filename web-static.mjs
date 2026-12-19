@@ -11,7 +11,7 @@ export function loadWeb(root){
  for(const page of ['sa-fungerar-det','integritet','fragor'])add('/'+page,join(root,'landing',page+'.html'),'text/html; charset=utf-8');
  add('/sakerhet',join(root,'landing/sakerhet.html'),'text/html; charset=utf-8');
  // RN-SEO-04: hidden content pages. No links from the site and no sitemap entry.
- for(const [url,file] of [['/alternativ','alternativ.html'],['/alternativ/privnote','alternativ-privnote.html'],['/guider/skicka-losenord-sakert','guide-skicka-losenord-sakert.html']])add(url,join(root,'landing',file),'text/html; charset=utf-8');
+ for(const [url,file] of [['/alternativ','alternativ.html'],['/alternativ/privnote','alternativ-privnote.html'],['/alternativ/bitwarden-send','alternativ-bitwarden-send.html'],['/alternativ/onetimesecret','alternativ-onetimesecret.html'],['/guider/skicka-losenord-sakert','guide-skicka-losenord-sakert.html']])add(url,join(root,'landing',file),'text/html; charset=utf-8');
  // RN-STATS-8B: the internal statistics page. Its markup is kept under a key that is not a
  // URL, so it can only be reached through RN_STATS_PATH; the script and stylesheet are
  // ordinary assets and never mention that path.
@@ -75,7 +75,7 @@ export function loadWeb(root){
  add('/sitemap.xml',join(root,'landing/sitemap.xml'),'application/xml; charset=utf-8');
  // RN-EN-06A: English information pages. Separate stable URLs under /en/, which do not
  // collide with the /sv/n, /en/n, /sv/r and /en/r reader aliases built below.
- for(const [url,file] of [['/en/','en/index.html'],['/en/how-it-works','en/how-it-works.html'],['/en/privacy','en/privacy.html'],['/en/security','en/security.html'],['/en/faq','en/faq.html'],['/en/alternatives','en/alternatives.html'],['/en/alternatives/privnote','en/alternatives-privnote.html'],['/en/guides/share-passwords-securely','en/guide-share-passwords-securely.html']])add(url,join(root,'landing',file),'text/html; charset=utf-8');
+ for(const [url,file] of [['/en/','en/index.html'],['/en/how-it-works','en/how-it-works.html'],['/en/privacy','en/privacy.html'],['/en/security','en/security.html'],['/en/faq','en/faq.html'],['/en/alternatives','en/alternatives.html'],['/en/alternatives/privnote','en/alternatives-privnote.html'],['/en/alternatives/bitwarden-send','en/alternatives-bitwarden-send.html'],['/en/alternatives/onetimesecret','en/alternatives-onetimesecret.html'],['/en/guides/share-passwords-securely','en/guide-share-passwords-securely.html']])add(url,join(root,'landing',file),'text/html; charset=utf-8');
  // RN-LANG-02: exact static language aliases; API, request validation and headers unchanged.
  for(const route of ['/n','/r']){
   const original=files.get(route);

@@ -96,4 +96,28 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://rabbitnotes.se/en/guides/share-passwords-securely"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rabbitnotes.se/guider/skicka-losenord-sakert"/>
   </url>
+  <url>
+    <loc>https://rabbitnotes.se/alternativ/bitwarden-send</loc>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://rabbitnotes.se/alternativ/bitwarden-send"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rabbitnotes.se/en/alternatives/bitwarden-send"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rabbitnotes.se/alternativ/bitwarden-send"/>
+  </url>
+  <url>
+    <loc>https://rabbitnotes.se/en/alternatives/bitwarden-send</loc>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://rabbitnotes.se/alternativ/bitwarden-send"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rabbitnotes.se/en/alternatives/bitwarden-send"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rabbitnotes.se/alternativ/bitwarden-send"/>
+  </url>
+  <url>
+    <loc>https://rabbitnotes.se/alternativ/onetimesecret</loc>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://rabbitnotes.se/alternativ/onetimesecret"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rabbitnotes.se/en/alternatives/onetimesecret"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rabbitnotes.se/alternativ/onetimesecret"/>
+  </url>
+  <url>
+    <loc>https://rabbitnotes.se/en/alternatives/onetimesecret</loc>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://rabbitnotes.se/alternativ/onetimesecret"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rabbitnotes.se/en/alternatives/onetimesecret"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rabbitnotes.se/alternativ/onetimesecret"/>
+  </url>
 </urlset>

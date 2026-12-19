@@ -6,7 +6,7 @@ import {databaseUrl,initializeDemoDb} from './render-db.mjs';
 import {eventLog} from './logger.mjs';
 // Explicitly separate hosted public demo from the local disposable lab.
 if(process.env.RN_PUBLIC_DEMO!=='yes')throw Error('RN_PUBLIC_DEMO=yes is required');
-const origins=['https://rabbitnotes.se','https://www.rabbitnotes.se','https://rabbitnotes.aimstudios.se'];
+const origins=['https://rabbitnotes.se','https://www.rabbitnotes.se'];
 const renderUrl=process.env.RENDER_EXTERNAL_URL;
 if(renderUrl){const u=new URL(renderUrl);if(u.protocol!=='https:'||!u.hostname.endsWith('.onrender.com')||u.origin!==renderUrl.replace(/\/$/,''))throw Error('invalid Render service URL');origins.push(u.origin);}
 const port=Number(process.env.PORT??10000);if(!Number.isInteger(port)||port<1||port>65535)throw Error('invalid PORT');
