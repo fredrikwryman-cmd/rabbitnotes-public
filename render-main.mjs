@@ -17,7 +17,7 @@ let ready=false,closing=false,sweeping=false,timer,server,limiter,store,collecto
 try{
   const files=loadWeb(fileURLToPath(new URL('./web/dist/',import.meta.url)));
   await initializeDemoDb(db);
-  ({server,limiter,store,collector,statsDb}=renderServer({db,files,gate:()=>ready&&!closing,origins,write:console.log}));
+  ({server,limiter,store,collector,statsDb}=renderServer({db,files,gate:()=>ready&&!closing,origins,write:console.log,useRenderClientIp:process.env.RENDER==='true'}));
   // Bounded expiry sweep. A provider restore is not authorized by this demo.
   async function sweep(){if(sweeping||closing||!ready)return;sweeping=true;try{
     let utgangna=0;for(let i=0;i<10&&!closing;i++){const n=await store.purge();utgangna+=n;if(n<1000)break;}

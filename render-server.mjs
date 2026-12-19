@@ -4,9 +4,9 @@ import {Limiter} from './limiter.mjs';
 import {storage} from './storage.mjs';
 import {stats} from './stats.mjs';
 import {statsStore} from './stats-store.mjs';
-// Public synthetic-data demo. Do not trust caller-supplied forwarding headers.
-// Rate limits use the socket peer, which may be shared by multiple visitors.
-export function renderServer({db,files,gate,origins,write=()=>{}}){
+import {renderClientIp} from './proxy-source.mjs';
+// Render support confirms that its public ingress sets CF-Connecting-IP.
+export function renderServer({db,files,gate,origins,write=()=>{},useRenderClientIp=false}){
   if(!Array.isArray(origins)||!origins.length||origins.some(x=>typeof x!=='string'||new URL(x).origin!==x||!x.startsWith('https://')))throw Error('invalid demo origins');
   const limiter=new Limiter({maxPending:6,caps:[20000,5000,1000,5000]});
   const store=storage(db,{maxNotes:2000});
@@ -31,8 +31,8 @@ export function renderServer({db,files,gate,origins,write=()=>{}}){
     if(outcome==='success')collector.anteckningOppnad({id:Buffer.from(id,'base64url')});
     else if(outcome==='failure')collector.anteckningMisslyckad();
   };
-  const server=makeServer({db,limiter,gate,...store,create,revoke,event:raknaHandelse,noteOutcome,statsRead:()=>statsDb.read()},{origin:origins,write,maxActive:6,tls:true});
+  const server=makeServer({db,limiter,gate,...store,create,revoke,event:raknaHandelse,noteOutcome,statsRead:()=>statsDb.read()},{origin:origins,write,openSource:useRenderClientIp?renderClientIp:null,maxActive:6,tls:true});
   const assets=new Map(files);assets.set('/healthz',{type:'text/plain; charset=utf-8',body:Buffer.from('ok\n')});
-  attachWeb(server,{files:assets,gate,directDemo:true,collector});
+  attachWeb(server,{files:assets,gate,directDemo:true,collector,clientIp:useRenderClientIp?renderClientIp:null});
   return {server,limiter,store,collector,statsDb};
 }

@@ -15,8 +15,8 @@
   if (path !== '/' && path !== '/en/') return;
   // GPT-012: temporarily bypass the splash in the responsive mobile layout.
   if (window.matchMedia('(max-width: 800px), (max-height: 519px)').matches) return;
-  // [TILLFÄLLIGT] Fredrik testar: splashen visas vid varje besök. Sätt till false för en gång per webbläsare.
-  var ALWAYS_SHOW = true;
+  // Splashen visas en gång per webbläsare. Sätt till true för att visa den vid varje besök.
+  var ALWAYS_SHOW = false;
   if (!ALWAYS_SHOW) {
     try {
       if (window.localStorage.getItem(KEY) === '1') return;

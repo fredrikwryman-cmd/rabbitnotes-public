@@ -134,3 +134,35 @@ test('/api/v1/stats ger 404 utan nyckel, med fel nyckel, och data med ratt nycke
     limiter.close(); server.close();
   }
 });
+
+test('Render uses the client address for opening notes and rejects missing or invalid values', async ()=>{
+  const {db}=attrappDb();
+  const {server,limiter}=renderServer({
+    db,files:new Map(),gate:()=>true,origins:['https://rabbitnotes.se'],useRenderClientIp:true,
+  });
+  const admitted=[];
+  const admit=limiter.admit.bind(limiter);
+  limiter.admit=(id,ip)=>{admitted.push(ip);return admit(id,ip);};
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const base='http://127.0.0.1:'+server.address().port;
+  const open=clientHeaders=>fetch(base+'/api/v1/open',{
+    method:'POST',
+    headers:{'Content-Type':'application/json',Origin:'https://rabbitnotes.se',...clientHeaders},
+    body:JSON.stringify({v:1,id:b64(randomBytes(16)),t:b64(randomBytes(32))}),
+  });
+  try{
+    assert.equal((await open({'cf-connecting-ip':'192.0.2.10'})).status,404);
+    assert.equal((await open({'cf-connecting-ip':'2001:db8::1'})).status,404);
+    // Missing or invalid header: fall back to the socket peer instead of refusing.
+    assert.equal((await open({})).status,404);
+    assert.equal((await open({'cf-connecting-ip':'invalid'})).status,404);
+    assert.equal((await open({'cf-connecting-ip':'192.0.2.10, 192.0.2.11'})).status,404);
+    assert.deepEqual(admitted.slice(0,2),['192.0.2.10','2001:db8::1']);
+    assert.equal(admitted.length,5);
+    assert.ok(admitted.slice(2).every(ip=>ip!=='invalid'&&!ip.includes(',')));
+    assert.equal((await fetch(base+'/healthz')).status,200);
+  }finally{
+    limiter.close();
+    await new Promise(resolve=>server.close(resolve));
+  }
+});

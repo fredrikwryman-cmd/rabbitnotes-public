@@ -49,7 +49,6 @@ export function loadWeb(root){
  add('/landing/assets/perforering.svg',join(root,'landing/assets/perforering.svg'),'image/svg+xml');
  // RN-LOGO-SNITTET: animerat ordmärke i headern.
  add('/landing/logo.css',join(root,'landing/logo.css'),'text/css; charset=utf-8');
- // GPT-011: archived desktop-ticket assets have no HTML consumers since 041af2d.
  // Keep source files in Git, but do not serve obsolete URLs; retain a bounded asset budget (16 MiB for new mobile artwork).
  // RN-MENY-1B: biljettmenyn i datorvyn.
  add('/landing/ticketmenu.css',join(root,'landing/ticketmenu.css'),'text/css; charset=utf-8');
@@ -95,7 +94,7 @@ export function loadWeb(root){
  for(const f of assets){const font=/^(OpenSans-(Regular|Bold|Semibold)|DejaVuSansMono)-[A-Za-z0-9_-]+\.ttf$/.test(f);const logo=/^rabbit-mark-[A-Za-z0-9_-]+\.png$/.test(f);const woff=/^BricolageGrotesque-800-[A-Za-z0-9_-]+\.woff2$/.test(f);const svg=/^perforering-[A-Za-z0-9_-]+\.svg$/.test(f);if(!font&&!logo&&!woff&&!svg&&!/^[A-Za-z0-9_-]+\.(js|css)$/.test(f))throw Error('unexpected web asset');add('/assets/'+f,join(root,'assets',f),font?'font/ttf':logo?'image/png':woff?'font/woff2':svg?'image/svg+xml':f.endsWith('.js')?'text/javascript; charset=utf-8':'text/css; charset=utf-8');}
  return files;
 }
-export function attachWeb(server,{files,gate,token,peer='127.0.0.1',directDemo=false,collector}){
+export function attachWeb(server,{files,gate,token,peer='127.0.0.1',directDemo=false,collector,clientIp=null}){
  const api=server.listeners('request')[0];server.removeListener('request',api);
  server.on('request',(req,res)=>{
   if(req.url?.startsWith('/api/'))return api(req,res);
@@ -140,7 +139,7 @@ export function attachWeb(server,{files,gate,token,peer='127.0.0.1',directDemo=f
   // RN-STATS-8A: count HTML pages fetched with GET. Assets, /api/ and HEAD are not page views;
   // /healthz and known robots are counted in a separate figure inside the collector.
   if(collector&&req.method==='GET'&&f.type.startsWith('text/html'))
-   try{collector.sidvisning({path:sokvag,ua:req.headers['user-agent'],referer:req.headers.referer,ip:req.socket.remoteAddress});}catch{}
+   try{collector.sidvisning({path:sokvag,ua:req.headers['user-agent'],referer:req.headers.referer,ip:(clientIp&&clientIp(req))||req.socket.remoteAddress});}catch{}
   else if(collector&&req.url==='/healthz')try{collector.sidvisning({path:'/healthz',ua:req.headers['user-agent']});}catch{}
   res.writeHead(200,{...h,'Content-Type':f.type,'Content-Length':f.body.length});res.end(req.method==='HEAD'?undefined:f.body);
  });return server;
