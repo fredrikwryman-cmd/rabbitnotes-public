@@ -13,16 +13,18 @@ const port=Number(process.env.PORT??10000);if(!Number.isInteger(port)||port<1||p
 pg.types.setTypeParser(1184,x=>x);
 const db=new pg.Pool({connectionString:databaseUrl(process.env.DATABASE_URL),ssl:{rejectUnauthorized:true},enableChannelBinding:true,max:8,connectionTimeoutMillis:15000,idleTimeoutMillis:10000});
 db.on('error',()=>eventLog('dependency_error'));
-let ready=false,closing=false,sweeping=false,timer,server,limiter,store,collector,statsDb;
+let ready=false,closing=false,sweeping=false,timer,server,limiter,store,collector,statsDb,relay;
 try{
   const files=loadWeb(fileURLToPath(new URL('./web/dist/',import.meta.url)));
   await initializeDemoDb(db);
-  ({server,limiter,store,collector,statsDb}=renderServer({db,files,gate:()=>ready&&!closing,origins,write:console.log,useRenderClientIp:process.env.RENDER==='true'}));
+  ({server,limiter,store,collector,statsDb,relay}=renderServer({db,files,gate:()=>ready&&!closing,origins,write:console.log,useRenderClientIp:process.env.RENDER==='true'}));
   // Bounded expiry sweep. A provider restore is not authorized by this demo.
   async function sweep(){if(sweeping||closing||!ready)return;sweeping=true;try{
     let utgangna=0;for(let i=0;i<10&&!closing;i++){const n=await store.purge();utgangna+=n;if(n<1000)break;}
     // RN-STATS-8A: the only moment statistics touch the database, so the free tier is left asleep between sweeps.
     collector.anteckningarUtgangna(utgangna);await statsDb.flush();
+    // Rabbit Relay: envelopes older than 24 h are deleted here; fetch never hands them out either.
+    await relay.purge();
   }catch{eventLog('dependency_error')}finally{sweeping=false}}
   ready=true;
   await new Promise((ok,no)=>{server.once('error',no);server.listen(port,'0.0.0.0',ok)});

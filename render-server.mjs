@@ -5,6 +5,7 @@ import {storage} from './storage.mjs';
 import {stats} from './stats.mjs';
 import {statsStore} from './stats-store.mjs';
 import {renderClientIp} from './proxy-source.mjs';
+import {relayStore} from './relay.mjs';
 // Render support confirms that its public ingress sets CF-Connecting-IP.
 export function renderServer({db,files,gate,origins,write=()=>{},useRenderClientIp=false}){
   if(!Array.isArray(origins)||!origins.length||origins.some(x=>typeof x!=='string'||new URL(x).origin!==x||!x.startsWith('https://')))throw Error('invalid demo origins');
@@ -31,8 +32,10 @@ export function renderServer({db,files,gate,origins,write=()=>{},useRenderClient
     if(outcome==='success')collector.anteckningOppnad({id:Buffer.from(id,'base64url')});
     else if(outcome==='failure')collector.anteckningMisslyckad();
   };
-  const server=makeServer({db,limiter,gate,...store,create,revoke,event:raknaHandelse,noteOutcome,statsRead:()=>statsDb.read()},{origin:origins,write,openSource:useRenderClientIp?renderClientIp:null,maxActive:6,tls:true});
+  // Rabbit Relay: blind postbox for the iOS app, same database, own table and caps (RELAY.md).
+  const relay=relayStore(db);
+  const server=makeServer({db,limiter,gate,...store,create,revoke,event:raknaHandelse,noteOutcome,statsRead:()=>statsDb.read(),relay},{origin:origins,write,openSource:useRenderClientIp?renderClientIp:null,maxActive:6,tls:true});
   const assets=new Map(files);assets.set('/healthz',{type:'text/plain; charset=utf-8',body:Buffer.from('ok\n')});
   attachWeb(server,{files:assets,gate,directDemo:true,collector,clientIp:useRenderClientIp?renderClientIp:null});
-  return {server,limiter,store,collector,statsDb};
+  return {server,limiter,store,collector,statsDb,relay};
 }

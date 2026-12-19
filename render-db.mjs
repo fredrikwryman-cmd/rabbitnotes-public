@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs';
+import {RELAY_DDL} from './relay.mjs';
 // Only a dedicated Neon database. Require direct TLS, no existing unrelated tables.
 export function databaseUrl(raw){
   if(typeof raw!=='string'||!raw)throw Error('DATABASE_URL missing');
@@ -16,13 +17,18 @@ export async function initializeDemoDb(db){
       await c.query('CREATE TABLE public.rn_demo_meta (version integer PRIMARY KEY CHECK (version=1))');
       await c.query('INSERT INTO public.rn_demo_meta(version) VALUES(1)');
     }else{
-      if(!['notes,rn_demo_meta','notes,rn_demo_meta,stats_daily'].includes(tables.join(',')))throw Error('database is not a dedicated Rabbit Notes demo');
+      // Rabbit Relay adds relay_envelopes; any other table still means this is not our database.
+      const kanda=['notes','rn_demo_meta','relay_envelopes','stats_daily'];
+      if(!tables.includes('notes')||!tables.includes('rn_demo_meta')||tables.some(t=>!kanda.includes(t)))throw Error('database is not a dedicated Rabbit Notes demo');
       // RN-STATS-8A: add the counter table to a database created before statistics existed.
       if(!tables.includes('stats_daily'))await c.query("CREATE TABLE public.stats_daily (day date NOT NULL, key text NOT NULL CHECK (length(key) BETWEEN 1 AND 80), value bigint NOT NULL, PRIMARY KEY (day, key))");
       const marker=await c.query('SELECT version FROM public.rn_demo_meta');
       if(marker.rows.length!==1||marker.rows[0].version!==1)throw Error('invalid demo marker');
     }
+    // Rabbit Relay: created on first start after the relay was added, in new and existing databases alike.
+    if(!tables.includes('relay_envelopes'))await c.query(RELAY_DDL);
     await c.query('SELECT id,read_hash,revoke_hash,format_version,iv,ciphertext,expires_at FROM public.notes LIMIT 0');
+    await c.query('SELECT seq,recipient_id,body,bytes,expires_at FROM public.relay_envelopes LIMIT 0');
     await c.query('SELECT day,key,value FROM public.stats_daily LIMIT 0');
     // Neon uses a remote WAL quorum and may disable full_page_writes. Do not assert local-disk settings.
     const settings=await c.query("SELECT current_setting('synchronous_commit') AS synchronous_commit");
